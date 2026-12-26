@@ -1,0 +1,2611 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>LSI teoría y tests</title>
+<meta name="claude:search" content="Web de estudio en español de Legislación y Seguridad Informática. Reúne la teoría por temas y apartados (protección de datos, Reglamento de IA, Servicios Digitales, ataques, redes, privacidad, firewalls y cifrado) y un test con justificaciones que se limita a los apartados elegidos o ya estudiados. Portada con pregunta rápida y progreso por tema. Fondo claro, azul para legislación y violeta para seguridad.">
+<meta name="description" content="Teoría por apartados y tests con justificación de Legislación y Seguridad Informática.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="marca.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script>try{const t=JSON.parse(localStorage.getItem('lsi-tema'));if(t&&!window.claude)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<header id="cab"><div class="w cab"><a class="marca" href="#inicio" aria-label="LSI, inicio"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.500l10.500 3.700v7.600c0 6.600-4.300 11.300-10.500 13.700C9.800 26.100 5.500 21.400 5.500 14.800V7.200z" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linejoin="round"/><path d="M11.500 15.600l3.300 3.300 6-6.700" fill="none" stroke="var(--seg)" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg>LSI</a>
+<nav aria-label="Principal"><a id="navI" href="#inicio">Inicio</a><a id="navT" href="#l1">Teoría</a><a id="navE" href="#test">Test</a></nav>
+<button type="button" id="bT" aria-label="Cambiar entre claro y oscuro" title="Claro u oscuro"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M12 3.500a8.500 8.500 0 010 17z" fill="currentColor"/></svg></button></div></header>
+<main>
+<div id="ini" class="w">
+<div class="port"><div><h1>Estudia un tema y ponte a prueba</h1><p>Toda la teoría de Legislación y Seguridad Informática por apartados, con 317 preguntas de test. Marca lo que te sabes y evalúate solo de eso.</p><div class="row"><a class="b pri" href="#l1">Empezar por el tema 1</a><a class="b" href="#test">Preparar un test</a></div></div><div id="qq" class="qq"></div></div>
+<div class="partes" id="partes"></div>
+<div class="lista"><h2>Temas</h2><div id="temas"></div></div>
+<div class="pasar"><h2>Pasar el progreso a otro dispositivo</h2><p class="m" id="sync">El progreso se guarda en este navegador. Cópialo aquí y pégalo en el otro.</p><textarea id="cod" aria-label="Código de progreso" placeholder="Pega aquí el código del otro dispositivo"></textarea><div class="row"><button class="b" id="copia">Copiar mi progreso</button><button class="b" id="carga">Cargar progreso</button><span class="m" id="avi" role="status"></span></div></div>
+</div>
+<div id="teo" class="w leg" hidden><aside><input id="q" type="search" placeholder="Buscar en la teoría" aria-label="Buscar en la teoría"><details id="idx" open><summary>Índice de temas</summary><nav id="ind" aria-label="Temas"></nav></details></aside>
+<div><div id="hits" hidden></div><div id="blks">
+<div class="blk" id="l1"><h2>Tema 1. Protección de datos (RGPD)</h2>
+<ul class="toc"><li><a href="#l1-1" data-c="L1.1">Datos personales y sus tipos</a></li><li><a href="#l1-2" data-c="L1.2">Tratamiento y ámbito de aplicación</a></li><li><a href="#l1-3" data-c="L1.3">Responsable y encargado</a></li><li><a href="#l1-4" data-c="L1.4">Delegado de protección de datos y agencias</a></li><li><a href="#l1-5" data-c="L1.5">Licitud y consentimiento</a></li><li><a href="#l1-6" data-c="L1.6">Transparencia y derechos</a></li><li><a href="#l1-7" data-c="L1.7">Limitación de la finalidad y minimización</a></li><li><a href="#l1-8" data-c="L1.8">Exactitud y conservación</a></li><li><a href="#l1-9" data-c="L1.9">Integridad, confidencialidad y brechas</a></li></ul>
+<section id="l1-1"><h3><span>1.1</span> Datos personales y sus tipos</h3>
+<p><strong>Dato personal:</strong> toda información sobre una persona física <strong>identificada o identificable</strong>. Para saber si es identificable se valoran los costes, el tiempo necesario, el estado de la tecnología y los avances previsibles.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Qué es</th>
+<th>¿Se aplica el RGPD?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Anónimos</td>
+<td>No permiten identificar a nadie</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Seudonimizados</td>
+<td>Se puede volver a identificar con información adicional, como una tabla de códigos</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td>Sensibles</td>
+<td>Mayor riesgo para la persona: salud, ideología, biometría</td>
+<td>Sí, con protección reforzada</td>
+</tr>
+</tbody>
+</table></div>
+<p>Los datos de una empresa (persona jurídica) no son datos personales.</p>
+</section>
+<section id="l1-2"><h3><span>1.2</span> Tratamiento y ámbito de aplicación</h3>
+<ul>
+<li><strong>Tratamiento:</strong> cualquier operación con datos personales: recoger, consultar, guardar, ceder o borrar.</li>
+<li><strong>Excepción:</strong> el uso doméstico, como tu agenda de contactos.</li>
+<li><strong>Ámbito territorial:</strong> se aplica si los usuarios están en la UE, aunque la empresa y sus servidores estén fuera.</li>
+</ul>
+</section>
+<section id="l1-3"><h3><span>1.3</span> Responsable y encargado</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Responsable</th>
+<th>Encargado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Papel</td>
+<td>Decide los <strong>fines y medios</strong></td>
+<td>Trata los datos siguiendo instrucciones documentadas</td>
+</tr>
+<tr>
+<td>Registro de tratamientos</td>
+<td>Sí</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td>Medidas técnicas y organizativas</td>
+<td>Sí, desde el diseño y por defecto</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td>Si hay una violación de datos</td>
+<td>Avisa a la AEPD y a los interesados</td>
+<td>Avisa al responsable</td>
+</tr>
+<tr>
+<td>Evaluación de impacto</td>
+<td>Sí, si hay <strong>alto riesgo</strong></td>
+<td>No le corresponde</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Ejemplo:</strong> una empresa contrata a una gestoría para las nóminas. La empresa es la responsable; la gestoría, la encargada.</p>
+</section>
+<section id="l1-4"><h3><span>1.4</span> Delegado de protección de datos y agencias</h3>
+<p><strong>Delegado de protección de datos:</strong> asesora e intermedia. No recibe instrucciones, no puede sufrir represalias y tiene acceso a las reuniones. Designarlo es voluntario, <strong>salvo</strong>:</p>
+<ul>
+<li>en autoridades y organismos públicos;</li>
+<li>si hay observación habitual y sistemática a gran escala;</li>
+<li>si se tratan a gran escala datos especiales o de condenas e infracciones penales.</li>
+</ul>
+<p><strong>Agencias de protección de datos</strong> (en España, la AEPD):</p>
+<ul>
+<li>asesoran a responsables e interesados;</li>
+<li>autorizan cláusulas contractuales tipo, normas corporativas vinculantes y acuerdos administrativos;</li>
+<li>investigan y piden información;</li>
+<li>sancionan: advertencias, multas, prohibiciones, y rectificación, bloqueo o supresión de datos.</li>
+</ul>
+</section>
+<section id="l1-5"><h3><span>1.5</span> Licitud y consentimiento</h3>
+<p>El consentimiento debe ser:</p>
+<ul>
+<li><strong>Libre:</strong> sin influencia externa.</li>
+<li><strong>Informado:</strong> sabiendo qué se hará con los datos.</li>
+<li><strong>Inequívoco:</strong> con una acción activa. Una casilla ya marcada no vale.</li>
+<li><strong>Retirable:</strong> en cualquier momento.</li>
+</ul>
+<p>También se pueden tratar datos <strong>sin consentimiento</strong> para cumplir un contrato, por obligación legal, para proteger a la persona o por una misión de interés público.</p>
+<blockquote>
+<p><strong>Ojo:</strong> en los apuntes la lista se corta. En el RGPD hay seis bases jurídicas alternativas, y la que falta es el <strong>interés legítimo</strong>. También pide que el consentimiento sea <em>específico</em>.</p>
+</blockquote>
+</section>
+<section id="l1-6"><h3><span>1.6</span> Transparencia y derechos</h3>
+<p>Hay que informar del tratamiento de forma comprensible en el plazo de <strong>un mes</strong>, distinguiendo los datos obtenidos del interesado de los que vienen de otras fuentes.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Derecho</th>
+<th>Permite</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Acceso</td>
+<td>Saber qué datos tienen de ti</td>
+</tr>
+<tr>
+<td>Rectificación</td>
+<td>Corregirlos</td>
+</tr>
+<tr>
+<td>Supresión</td>
+<td>Que los borren</td>
+</tr>
+<tr>
+<td>Limitación</td>
+<td>Que restrinjan su uso</td>
+</tr>
+<tr>
+<td>Portabilidad</td>
+<td>Llevártelos a otro servicio</td>
+</tr>
+<tr>
+<td>Oposición</td>
+<td>Negarte a que los traten</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>Ojo:</strong> el mes es el plazo máximo cuando los datos vienen de <strong>otra fuente</strong> (art. 14). Si los da el propio interesado, se le informa al recogerlos (art. 13). El RGPD añade el derecho a no ser objeto de decisiones automatizadas.</p>
+</blockquote>
+</section>
+<section id="l1-7"><h3><span>1.7</span> Limitación de la finalidad y minimización</h3>
+<ul>
+<li><strong>Limitación de la finalidad:</strong> los datos se usan para fines definidos de antemano. Solo se añaden fines <strong>compatibles</strong>; uno incompatible exige un nuevo consentimiento.</li>
+<li><strong>Minimización:</strong> datos adecuados, pertinentes y no excesivos. La seudonimización ayuda a cumplirla.</li>
+</ul>
+<p><strong>Ejemplo:</strong> una aplicación de linterna que pide tus contactos incumple la minimización.</p>
+</section>
+<section id="l1-8"><h3><span>1.8</span> Exactitud y conservación</h3>
+<ul>
+<li><strong>Exactitud:</strong> los errores se corrigen sin dilación. Si pueden tener consecuencias graves, se hacen comprobaciones periódicas.</li>
+<li><strong>Limitación de la conservación:</strong> no se guardan más tiempo del necesario. Después se pueden <strong>anonimizar</strong>. Los plazos los fija el <strong>responsable</strong>.</li>
+</ul>
+<p><strong>Excepciones</strong> a la limitación de finalidad y a la de conservación: archivo en interés público, investigación científica o histórica y estadística.</p>
+</section>
+<section id="l1-9"><h3><span>1.9</span> Integridad, confidencialidad y brechas</h3>
+<p>Hay que proteger los datos del acceso, uso, modificación, difusión, pérdida o destrucción no autorizados o accidentales.</p>
+<p>Las medidas se deciden según el estado de la técnica, los costes, la naturaleza, el alcance, el contexto, los fines, y la probabilidad y gravedad del riesgo.</p>
+<p>Toda <strong>brecha</strong> se notifica a la autoridad competente y a los interesados.</p>
+<blockquote>
+<p><strong>Ojo:</strong> el RGPD da <strong>72 horas</strong> para avisar a la autoridad, salvo que el riesgo sea improbable. A los interesados se les avisa si el riesgo es <strong>alto</strong> (arts. 33 y 34).</p>
+</blockquote>
+</section>
+</div>
+<div class="blk" id="l2"><h2>Tema 2. Reglamento de Inteligencia Artificial</h2>
+<ul class="toc"><li><a href="#l2-1" data-c="L2.1">Los cuatro niveles de riesgo</a></li><li><a href="#l2-2" data-c="L2.2">Calendario de aplicación</a></li><li><a href="#l2-3" data-c="L2.3">A quién se aplica y qué queda fuera</a></li><li><a href="#l2-4" data-c="L2.4">Qué es un sistema y qué es un modelo</a></li><li><a href="#l2-5" data-c="L2.5">Sistemas que ya estaban en uso (art. 111)</a></li><li><a href="#l2-6" data-c="L2.6">Roles</a></li><li><a href="#l2-7" data-c="L2.7">Prácticas prohibidas (art. 5)</a></li><li><a href="#l2-8" data-c="L2.8">Alto riesgo (art. 6)</a></li><li><a href="#l2-9" data-c="L2.9">Obligaciones en alto riesgo</a></li><li><a href="#l2-10" data-c="L2.10">Obligaciones de transparencia (art. 50)</a></li><li><a href="#l2-11" data-c="L2.11">Evaluación de la conformidad (art. 43)</a></li><li><a href="#l2-12" data-c="L2.12">Modelos de uso general y riesgo sistémico</a></li></ul>
+<section id="l2-1"><h3><span>2.1</span> Los cuatro niveles de riesgo</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Nivel</th>
+<th>Ejemplos</th>
+<th>Consecuencia</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Inaceptable</td>
+<td>Manipulación subliminal, puntuación social</td>
+<td><strong>Prohibido</strong></td>
+</tr>
+<tr>
+<td>Alto</td>
+<td>Justicia, selección de personal</td>
+<td>Permitido, el más regulado</td>
+</tr>
+<tr>
+<td>Limitado</td>
+<td>Chatbots, reconocimiento de emociones</td>
+<td>Transparencia: informar al usuario</td>
+</tr>
+<tr>
+<td>Mínimo</td>
+<td>Filtros de spam</td>
+<td>Sin restricciones añadidas</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>Ojo:</strong> los apuntes dicen «muy alto». El reglamento y las diapositivas dicen <strong>alto riesgo</strong>.</p>
+</blockquote>
+</section>
+<section id="l2-2"><h3><span>2.2</span> Calendario de aplicación</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Fecha</th>
+<th>Qué se aplica</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2 de agosto de 2026</td>
+<td>La mayoría de las reglas, incluida la transparencia, y las medidas de apoyo a la innovación</td>
+</tr>
+<tr>
+<td>2 de diciembre de 2026</td>
+<td>Nuevas prohibiciones (deepfakes sexuales no consentidos y abuso de menores) y fin de la transición del art. 50.2</td>
+</tr>
+<tr>
+<td>2 de agosto de 2027</td>
+<td>Cada Estado miembro tiene al menos un <strong>espacio controlado de pruebas</strong> (sandbox)</td>
+</tr>
+<tr>
+<td>2 de diciembre de 2027</td>
+<td>Alto riesgo del <strong>anexo III</strong></td>
+</tr>
+<tr>
+<td>2 de agosto de 2028</td>
+<td>Alto riesgo del <strong>anexo I</strong>, integrado en productos regulados</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>Ojo:</strong> los apuntes dicen que en 2027 cada país tendrá «una normativa de IA». Las diapositivas del profesor lo aclaran: es el sandbox. El reglamento entró en vigor en agosto de 2024, y ya se aplicaban las prohibiciones (febrero de 2025) y las reglas de modelos de uso general (agosto de 2025).</p>
+</blockquote>
+</section>
+<section id="l2-3"><h3><span>2.3</span> A quién se aplica y qué queda fuera</h3>
+<p><strong>Se aplica a (art. 2):</strong></p>
+<ul>
+<li>proveedores que introducen IA en el mercado de la UE, <strong>estén o no establecidos en ella</strong>;</li>
+<li>responsables del despliegue establecidos en la UE, o cuyos resultados se usan en ella;</li>
+<li>importadores y distribuidores;</li>
+<li>fabricantes que comercializan un sistema de IA con su producto y su marca;</li>
+<li>representantes autorizados y personas afectadas en la UE.</li>
+</ul>
+<p><strong>Queda fuera:</strong></p>
+<ul>
+<li>fines militares, defensa y seguridad nacional;</li>
+<li>investigación científica, y el desarrollo o prueba antes de salir al mercado;</li>
+<li>autoridades de terceros países y organizaciones internacionales que cooperan con la policía o la justicia de la UE;</li>
+<li>uso personal no profesional;</li>
+<li>software libre, <strong>salvo</strong> que sea prohibido, de alto riesgo o exija transparencia.</li>
+</ul>
+<p>En <strong>transportes</strong>, los sistemas de alto riesgo necesitan garantías de seguridad, registro de logs y transparencia.</p>
+<p><strong>Nuevo marco legislativo:</strong> medidas que mejoran el control del mercado europeo y la calidad de los productos. Aclara el uso del <strong>marcado CE</strong> y ofrece herramientas para legislar sobre productos.</p>
+</section>
+<section id="l2-4"><h3><span>2.4</span> Qué es un sistema y qué es un modelo</h3>
+<p><strong>Sistema de IA:</strong></p>
+<ul>
+<li>basado en una máquina;</li>
+<li>con distintos niveles de <strong>autonomía</strong>;</li>
+<li>con objetivos explícitos o implícitos;</li>
+<li>que <strong>infiere</strong> de la entrada cómo generar salidas: predicciones, contenidos, recomendaciones o decisiones.</li>
+</ul>
+<p>La capacidad de adaptarse tras el despliegue y la influencia en el entorno son posibles, <strong>no necesarias</strong>.</p>
+<p><strong>Modelo de IA de uso general (GPAI):</strong> tiene un grado considerable de generalidad, hace muchas tareas distintas y se integra en otros sistemas.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Modelo</th>
+<th>Sistema</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Qué es</td>
+<td>La base</td>
+<td>El producto que la usa</td>
+</tr>
+<tr>
+<td>Incluye</td>
+<td>Solo el modelo</td>
+<td>Interfaz de usuario y otros componentes</td>
+</tr>
+</tbody>
+</table></div>
+<p>Un modelo sale al mercado cuando se comercializa un sistema que lo integra. Se excluyen los modelos para investigación, desarrollo o prototipos.</p>
+</section>
+<section id="l2-5"><h3><span>2.5</span> Sistemas que ya estaban en uso (art. 111)</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Caso</th>
+<th>Fecha límite o condición</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Modelos de uso general anteriores al 2 de agosto de 2025</td>
+<td>2 de agosto de 2027</td>
+</tr>
+<tr>
+<td>Alto riesgo destinado a autoridades públicas</td>
+<td>2 de agosto de 2030</td>
+</tr>
+<tr>
+<td>Sistemas informáticos de gran magnitud anteriores al 2 de agosto de 2027</td>
+<td>31 de diciembre de 2030</td>
+</tr>
+<tr>
+<td>Otros de alto riesgo ya en servicio</td>
+<td>Solo si cambian <strong>significativamente</strong> de diseño</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>Ojo:</strong> para el último caso los apuntes usan el 2 de agosto de 2026 como referencia. El alto riesgo se aplazó a 2027 y 2028, así que confirma qué fecha pide el profesor.</p>
+</blockquote>
+</section>
+<section id="l2-6"><h3><span>2.6</span> Roles</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Rol</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Proveedor</td>
+<td>Desarrolla el sistema, o lo encarga, y lo comercializa con <strong>su nombre o marca</strong></td>
+</tr>
+<tr>
+<td>Responsable del despliegue (<em>deployer</em>)</td>
+<td>Lo usa bajo su propia autoridad en su actividad</td>
+</tr>
+<tr>
+<td>Representante autorizado</td>
+<td>Actúa en la UE por un proveedor de fuera</td>
+</tr>
+<tr>
+<td>Importador y distribuidor</td>
+<td>Lo introducen o lo comercializan en la UE</td>
+</tr>
+<tr>
+<td>Operador</td>
+<td>Término que engloba a los anteriores</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Ejemplo de clase:</strong> Amazon ofrece un sistema (proveedor) y la universidad lo usa (responsable del despliegue).</p>
+</section>
+<section id="l2-7"><h3><span>2.7</span> Prácticas prohibidas (art. 5)</h3>
+<ul>
+<li>Técnicas subliminales manipuladoras.</li>
+<li>Explotar vulnerabilidades de personas o grupos.</li>
+<li>Sistemas de crédito social.</li>
+<li>Perfilar a personas para predecir delitos.</li>
+<li>Crear bases de datos de reconocimiento facial.</li>
+<li>Inferir emociones en el <strong>trabajo</strong> o la <strong>educación</strong>.</li>
+<li>Categorización biométrica para inferir raza, ideología o afiliación sindical.</li>
+<li>Identificación biométrica en tiempo real en espacios públicos.</li>
+<li>Deepfakes.</li>
+</ul>
+<blockquote>
+<p><strong>Ojo:</strong> no todos los deepfakes están prohibidos, solo los sexuales no consentidos y los de abuso de menores. El resto debe avisar de que es artificial.</p>
+</blockquote>
+</section>
+<section id="l2-8"><h3><span>2.8</span> Alto riesgo (art. 6)</h3>
+<p><strong>Anexo I:</strong> componentes de seguridad de productos ya regulados (máquinas, juguetes, ascensores, vehículos, productos sanitarios) que necesitan evaluación de conformidad de <strong>terceros</strong>.</p>
+<p><strong>Anexo III, ocho ámbitos:</strong></p>
+<ul>
+<li>biometría;</li>
+<li>infraestructuras críticas;</li>
+<li>educación;</li>
+<li>empleo y recursos humanos;</li>
+<li>servicios esenciales;</li>
+<li>cumplimiento del derecho;</li>
+<li>migración, asilo y control de fronteras;</li>
+<li>justicia y procesos democráticos.</li>
+</ul>
+<p><strong>Autoexclusión (art. 6.3):</strong> un sistema del anexo III puede quedar fuera si <strong>no perfila</strong> a personas y no supone un riesgo importante para la salud, la seguridad o los derechos. Ejemplos: tareas de procedimiento limitadas, mejorar el resultado de un trabajo humano previo o tareas preparatorias. Aun así, hay que <strong>registrarlo</strong>.</p>
+</section>
+<section id="l2-9"><h3><span>2.9</span> Obligaciones en alto riesgo</h3>
+<p><strong>El sistema del proveedor debe tener:</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Requisito</th>
+<th>Artículo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sistema de gestión de riesgos</td>
+<td>9</td>
+</tr>
+<tr>
+<td>Gobernanza de datos</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Documentación técnica</td>
+<td>11</td>
+</tr>
+<tr>
+<td>Registro de logs</td>
+<td>12</td>
+</tr>
+<tr>
+<td>Instrucciones de uso y transparencia</td>
+<td>13</td>
+</tr>
+<tr>
+<td>Supervisión humana</td>
+<td>14</td>
+</tr>
+<tr>
+<td>Precisión, solidez y ciberseguridad</td>
+<td>15</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>El responsable del despliegue (art. 26) debe:</strong></p>
+<ul>
+<li>usarlo según las instrucciones y vigilar su funcionamiento;</li>
+<li>encargar la supervisión a personas competentes;</li>
+<li>asegurar que los datos de entrada son pertinentes y representativos;</li>
+<li>conservar los logs al menos <strong>seis meses</strong>;</li>
+<li>informar <strong>antes</strong> a sus trabajadores;</li>
+<li>evaluar el impacto en protección de datos;</li>
+<li>informar a las personas afectadas y cooperar con las autoridades.</li>
+</ul>
+<p>Una <strong>autoridad pública</strong> no puede usar un sistema que no esté en la base de datos de la UE, y debe avisar al proveedor.</p>
+<p>La <strong>identificación biométrica remota</strong> en investigaciones necesita autorización judicial previa y vinculante.</p>
+<blockquote>
+<p><strong>Ojo:</strong> el artículo 26 también admite la autorización de una autoridad administrativa cuya decisión sea vinculante.</p>
+</blockquote>
+</section>
+<section id="l2-10"><h3><span>2.10</span> Obligaciones de transparencia (art. 50)</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Quién</th>
+<th>Qué debe hacer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Proveedor</td>
+<td>Que el usuario sepa que habla con una IA</td>
+</tr>
+<tr>
+<td>Proveedor</td>
+<td>Que el contenido generado sea <strong>legible por máquina</strong> y detectable como artificial</td>
+</tr>
+<tr>
+<td>Responsable del despliegue</td>
+<td>Avisar si usa reconocimiento de emociones o categorización biométrica</td>
+</tr>
+<tr>
+<td>Responsable del despliegue</td>
+<td>Avisar de que un deepfake o un texto de interés público es artificial</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>No hace falta avisar</strong> cuando es evidente por el contexto o si la ley autoriza el sistema para investigar delitos.</p>
+</section>
+<section id="l2-11"><h3><span>2.11</span> Evaluación de la conformidad (art. 43)</h3>
+<p>Se hace <strong>antes</strong> de comercializar el sistema.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Sistema</th>
+<th>Procedimiento</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Biometría (anexo III)</td>
+<td>Control interno u <strong>organismo notificado</strong></td>
+</tr>
+<tr>
+<td>Resto del anexo III</td>
+<td>Control interno</td>
+</tr>
+<tr>
+<td>Anexo I</td>
+<td>El de la normativa de cada producto, externo</td>
+</tr>
+</tbody>
+</table></div>
+<p>El organismo notificado examina el sistema de gestión de la calidad y la documentación técnica. Al superarla se coloca el marcado CE y se registra el sistema.</p>
+</section>
+<section id="l2-12"><h3><span>2.12</span> Modelos de uso general y riesgo sistémico</h3>
+<p><strong>Obligaciones generales (art. 53):</strong></p>
+<ul>
+<li>documentación técnica;</li>
+<li>documentación para quien integre el modelo;</li>
+<li>política de derechos de autor;</li>
+<li><strong>resumen</strong> público del contenido de entrenamiento.</li>
+</ul>
+<p><strong>Representante (art. 54):</strong> se nombra por escrito y antes de comercializar.</p>
+<p><strong>Riesgo sistémico (art. 51):</strong> capacidades de gran impacto, que se presumen si el entrenamiento supera <strong>10^25 operaciones</strong> (FLOPS), o por decisión de la Oficina de IA, de oficio o por alerta de expertos.</p>
+<p><strong>Obligaciones añadidas (art. 55):</strong> evaluar el modelo con protocolos normalizados, evaluar riesgos, comunicar incidentes graves y proteger el modelo y su infraestructura física.</p>
+<p>Mientras no haya norma armonizada, se puede demostrar el cumplimiento con un <strong>código de buenas prácticas</strong> aprobado.</p>
+<blockquote>
+<p><strong>Ojo:</strong> los apuntes dicen que el código abierto tiene las mismas obligaciones. En la norma, los modelos abiertos <strong>sin</strong> riesgo sistémico se libran de la documentación técnica y del representante. Y el representante solo se exige a proveedores de fuera de la UE.</p>
+</blockquote>
+</section>
+</div>
+<div class="blk" id="l3"><h2>Tema 3. Reglamento de Servicios Digitales (DSA)</h2>
+<ul class="toc"><li><a href="#l3-1" data-c="L3.1">Objetivo y a qué servicios se aplica</a></li><li><a href="#l3-2" data-c="L3.2">Categorías de servicios</a></li><li><a href="#l3-3" data-c="L3.3">Cuándo no responden del contenido</a></li><li><a href="#l3-4" data-c="L3.4">Obligaciones de los intermediarios</a></li><li><a href="#l3-5" data-c="L3.5">Obligaciones del alojamiento</a></li><li><a href="#l3-6" data-c="L3.6">Plataformas: reclamaciones, litigios y alertadores</a></li><li><a href="#l3-7" data-c="L3.7">Plataformas: interfaces, publicidad y menores</a></li><li><a href="#l3-8" data-c="L3.8">Marketplaces</a></li><li><a href="#l3-9" data-c="L3.9">Obligaciones añadidas de las VLOP</a></li><li><a href="#l3-10" data-c="L3.10">Medidas voluntarias</a></li><li><a href="#l3-11" data-c="L3.11">Informes de transparencia</a></li></ul>
+<section id="l3-1"><h3><span>3.1</span> Objetivo y a qué servicios se aplica</h3>
+<p>Protege a los usuarios, exige transparencia y responsabilidad a las plataformas y crea un marco común. Se aplica a los servicios de intermediación ofrecidos a <strong>residentes de la UE</strong>.</p>
+<p><strong>Servicio de la sociedad de la información,</strong> cuatro notas:</p>
+<ul>
+<li><strong>Normalmente remunerado.</strong> Uno gratuito también cuenta si es una actividad económica para quien lo presta.</li>
+<li><strong>A distancia.</strong></li>
+<li><strong>Por vía electrónica.</strong> No cuentan la telefonía vocal, el fax ni el télex.</li>
+<li><strong>A petición del destinatario.</strong> La televisión y la radio tradicionales no; el streaming, sí.</li>
+</ul>
+</section>
+<section id="l3-2"><h3><span>3.2</span> Categorías de servicios</h3>
+<p>Van unas dentro de otras, de la más amplia a la más concreta:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Categoría</th>
+<th>Qué hace</th>
+<th>Ejemplos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Intermediarios</td>
+<td>Transmiten datos, hacen caché o alojan</td>
+<td>Operadoras, Vodafone, GoDaddy</td>
+</tr>
+<tr>
+<td>Alojamiento</td>
+<td>Guardan datos a petición del usuario</td>
+<td>Nube, Dropbox</td>
+</tr>
+<tr>
+<td>Plataformas online</td>
+<td>Además los <strong>difunden al público</strong></td>
+<td>Redes sociales, tiendas de aplicaciones, Vimeo</td>
+</tr>
+<tr>
+<td>VLOP</td>
+<td>Plataformas y buscadores muy grandes</td>
+<td>Facebook</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>No es plataforma si difundir es una función <strong>auxiliar</strong>, como los comentarios de un periódico.</li>
+<li><strong>VLOP:</strong> hacen falta 45 millones de destinatarios mensuales de media <strong>y</strong> ser designada (art. 33.4).</li>
+<li><strong>Aplicación:</strong> VLOP en agosto de 2023; el resto, en febrero de 2024.</li>
+</ul>
+<blockquote>
+<p><strong>Ojo:</strong> los apuntes dicen «de 45M» y «más de 45M». La norma dice <strong>igual o superior</strong> a 45 millones.</p>
+</blockquote>
+</section>
+<section id="l3-3"><h3><span>3.3</span> Cuándo no responden del contenido</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Servicio</th>
+<th>Está exento si</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Transmisión</td>
+<td>No origina ni modifica la transmisión, ni elige datos o destinatarios. <strong>Saber</strong> que hay algo ilícito no le quita la exención</td>
+</tr>
+<tr>
+<td>Caché</td>
+<td>No modifica la información, respeta el acceso y las normas de actualización, no interfiere en la obtención de datos de uso y retira lo que se retiró en el origen</td>
+</tr>
+<tr>
+<td>Alojamiento</td>
+<td><strong>No conoce</strong> el contenido ilícito y, si lo conoce, actúa con prontitud</td>
+</tr>
+</tbody>
+</table></div>
+<p>En todos los casos, un tribunal o una autoridad puede exigir que se ponga fin a la infracción.</p>
+</section>
+<section id="l3-4"><h3><span>3.4</span> Obligaciones de los intermediarios</h3>
+<p><strong>Información</strong> permanente, fácil, directa y gratuita: nombre y contacto, registro mercantil, profesión regulada, precios (indicando si incluyen impuestos y envío) y códigos de conducta.</p>
+<p><strong>Órdenes contra contenido ilícito:</strong> deben llevar fundamento jurídico, autoridad emisora, URL exactas, vías de recurso y ámbito territorial limitado. También pueden pedir información sobre usuarios.</p>
+<p><strong>Contacto:</strong></p>
+<ul>
+<li>canal directo con las autoridades, la Comisión y la Junta Europea;</li>
+<li>punto de contacto para usuarios, que <strong>no puede ser solo automático</strong>;</li>
+<li>representante legal, si la empresa no está en la UE.</li>
+</ul>
+</section>
+<section id="l3-5"><h3><span>3.5</span> Obligaciones del alojamiento</h3>
+<ul>
+<li><strong>Notificación y acción:</strong> cualquier persona puede avisar de un contenido ilícito.</li>
+<li><strong>Conocimiento efectivo:</strong> existe si la notificación permite ver la ilicitud <strong>sin necesidad de un juicio</strong>. Entonces hay que actuar.</li>
+<li><strong>Declaración de motivos</strong> al afectado por cualquier restricción, incluida la de visibilidad, salvo que venga de una orden judicial.</li>
+<li><strong>Aviso a las autoridades</strong> si sospecha de un delito contra la <strong>vida o la seguridad</strong> de las personas.</li>
+</ul>
+</section>
+<section id="l3-6"><h3><span>3.6</span> Plataformas: reclamaciones, litigios y alertadores</h3>
+<ul>
+<li><strong>Sistema interno de reclamaciones:</strong> electrónico, gratuito y accesible. Sirve contra la retirada de contenido y la suspensión del servicio, de cuentas o de la monetización. La respuesta se motiva e informa de otras vías.</li>
+<li><strong>Resolución extrajudicial:</strong> el usuario elige un órgano certificado que <strong>no impone</strong> la solución. Plazo de 90 días naturales, ampliable hasta 180 en total.</li>
+<li><strong>Alertadores fiables:</strong> expertos que notifican contenido ilícito y publican informes anuales. No lo retiran ellos.</li>
+<li><strong>Usos indebidos:</strong> se puede suspender a quien publica contenido ilícito con frecuencia y a quien reclama sin fundamento.</li>
+</ul>
+</section>
+<section id="l3-7"><h3><span>3.7</span> Plataformas: interfaces, publicidad y menores</h3>
+<ul>
+<li><strong>Interfaces engañosas:</strong> prohibidas, por ejemplo destacar una opción para influir en ti.</li>
+<li><strong>Publicidad:</strong> debe identificarse como tal y decir de quién es. No se pueden usar <strong>datos sensibles</strong> para perfilar.</li>
+<li><strong>Recomendaciones:</strong> los parámetros principales figuran en las condiciones, con opciones para modificarlos.</li>
+<li><strong>Menores:</strong> nivel elevado de privacidad y seguridad, y sin anuncios basados en perfiles.</li>
+</ul>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Exigencia añadida a las VLOP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Repositorio público de anuncios: contenido, interesado, quién paga, período y grupos a los que se dirige</td>
+</tr>
+<tr>
+<td>Al menos una opción de recomendación <strong>sin perfiles</strong></td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section id="l3-8"><h3><span>3.8</span> Marketplaces</h3>
+<ul>
+<li>El comerciante debe <strong>identificarse</strong> ante la plataforma e informar a los compradores.</li>
+<li>La interfaz debe permitirle cumplir desde el diseño: información precontractual, conformidad y seguridad.</li>
+<li>Si la plataforma sabe que se ofreció algo ilícito, <strong>informa a los consumidores</strong>.</li>
+<li>Excluidas: <strong>microempresas y pequeñas empresas</strong>.</li>
+</ul>
+</section>
+<section id="l3-9"><h3><span>3.9</span> Obligaciones añadidas de las VLOP</h3>
+<ul>
+<li><strong>Riesgos:</strong> evaluación anual de efectos en derechos, discurso cívico y procesos electorales; medidas para reducirlos y respuesta a crisis.</li>
+<li><strong>Auditoría independiente:</strong> al menos una al año, sin conflictos de interés. Si no es favorable, incluye recomendaciones y plazos.</li>
+<li><strong>Datos:</strong> explicar sus algoritmos a las autoridades que lo pidan y dar acceso a investigadores autorizados.</li>
+<li><strong>Encargados del cumplimiento:</strong> uno o varios, independientes de las funciones operativas.</li>
+</ul>
+</section>
+<section id="l3-10"><h3><span>3.10</span> Medidas voluntarias</h3>
+<ul>
+<li><strong>Códigos de conducta:</strong> sobre todo frente a riesgos sistémicos, publicidad y accesibilidad.</li>
+<li><strong>Protocolos de crisis:</strong> para situaciones que afecten a la seguridad o la salud pública. Incluyen información destacada y un punto de contacto.</li>
+</ul>
+</section>
+<section id="l3-11"><h3><span>3.11</span> Informes de transparencia</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Plataformas online</th>
+<th>VLOP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Frecuencia</td>
+<td>Anual</td>
+<td>Cada <strong>seis meses</strong></td>
+</tr>
+<tr>
+<td>Contenido</td>
+<td>Litigios extrajudiciales, suspensiones y promedio mensual de usuarios activos</td>
+<td>Además: recursos humanos, usuarios por Estado miembro, riesgos y auditoría</td>
+</tr>
+<tr>
+<td>Condiciones generales</td>
+<td>Informar de las restricciones</td>
+<td>Además, resumirlas en los idiomas de la UE</td>
+</tr>
+</tbody>
+</table></div>
+<p>Las <strong>pequeñas empresas</strong> no hacen los informes sobre moderación, salvo que sean VLOP.</p>
+</section>
+</div>
+<div class="blk" id="s1"><h2>Temas 1 y 2. Fundamentos y categorías de ataques</h2>
+<ul class="toc"><li><a href="#s1-1" data-c="S1.1">Seguridad informática y seguridad de la información</a></li><li><a href="#s1-2" data-c="S1.2">Vulnerabilidad, amenaza y ataque</a></li><li><a href="#s1-3" data-c="S1.3">Catálogos de vulnerabilidades</a></li><li><a href="#s1-4" data-c="S1.4">Ataques pasivos y activos</a></li><li><a href="#s1-5" data-c="S1.5">Categorías según lo que se vulnera</a></li><li><a href="#s1-6" data-c="S1.6">Ataques en la capa de aplicación</a></li><li><a href="#s1-7" data-c="S1.7">Servicios y mecanismos de seguridad (X.800)</a></li><li><a href="#s1-8" data-c="S1.8">Elementos de protección</a></li><li><a href="#s1-9" data-c="S1.9">Preguntas de examen de este tema</a></li></ul>
+<section id="s1-1"><h3><span>1.1</span> Seguridad informática y seguridad de la información</h3>
+<ul>
+<li><strong>Seguridad informática:</strong> herramientas que protegen los datos y los sistemas frente a intrusos (firewalls, puertos, antivirus).</li>
+<li><strong>Seguridad de la información:</strong> concepto más amplio. Incluye medidas preventivas y reactivas de personas, organizaciones y sistemas: políticas, estándares y metodologías.</li>
+</ul>
+<p>Las dos persiguen la tríada <strong>CIA</strong>: confidencialidad (solo accede quien debe), integridad (los datos no se alteran) y disponibilidad (el servicio está cuando se necesita).</p>
+</section>
+<section id="s1-2"><h3><span>1.2</span> Vulnerabilidad, amenaza y ataque</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Concepto</th>
+<th>Qué es</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Vulnerabilidad</td>
+<td>Debilidad que una amenaza puede explotar</td>
+<td>Un login que admite intentos ilimitados</td>
+</tr>
+<tr>
+<td>Amenaza</td>
+<td>Peligro posible que podría explotarla</td>
+<td>Un programa que prueba contraseñas</td>
+</tr>
+<tr>
+<td>Ataque</td>
+<td>Acción que compromete la seguridad</td>
+<td>Usar ese programa contra el sistema</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>0-day:</strong> vulnerabilidad todavía sin parche. Deja de serlo cuando el parche está disponible. Mientras tanto se aísla o apaga la máquina si se puede, o se filtran los accesos.</p>
+<p><strong>Stuxnet</strong> es el ejemplo clásico de gusano que espía y reprograma sistemas industriales (SCADA).</p>
+</section>
+<section id="s1-3"><h3><span>1.3</span> Catálogos de vulnerabilidades</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Sigla</th>
+<th>Para qué sirve</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CVE</td>
+<td>Lista pública con identificador, descripción y al menos una referencia. La mantiene MITRE</td>
+</tr>
+<tr>
+<td>NVD</td>
+<td>Base de datos del NIST que amplía cada CVE con impacto, tipo y soluciones</td>
+</tr>
+<tr>
+<td>CVSS</td>
+<td>Puntuación de gravedad</td>
+</tr>
+<tr>
+<td>CWE</td>
+<td>Clasificación de tipos de debilidades</td>
+</tr>
+<tr>
+<td>CPE</td>
+<td>Lista normalizada de plataformas y productos</td>
+</tr>
+<tr>
+<td>OVAL</td>
+<td>Lenguaje para describir e intercambiar información de vulnerabilidades</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Vector de ataque:</strong> desde dónde se puede explotar. <em>Red</em> (cualquier lugar), <em>adyacente</em> (misma red), <em>local</em> (con cuenta en el equipo) o <em>físico</em> (tocando la máquina).</p>
+<blockquote>
+<p><strong>Ojo:</strong> los apuntes dan el CVSS de 1 a 10 y de 0 a 10. La escala oficial va de 0,0 a 10,0. Y OVAL no es un lenguaje de programación, sino de descripción basado en XML.</p>
+</blockquote>
+</section>
+<section id="s1-4"><h3><span>1.4</span> Ataques pasivos y activos</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Pasivos</th>
+<th>Activos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Qué hacen</td>
+<td>Escuchan u observan sin alterar nada</td>
+<td>Modifican el flujo o crean uno falso</td>
+</tr>
+<tr>
+<td>Tipos</td>
+<td>Obtener el contenido, analizar el tráfico</td>
+<td>Suplantación, repetición, modificación, interrupción</td>
+</tr>
+<tr>
+<td>Dificultad</td>
+<td>Muy difíciles de <strong>detectar</strong></td>
+<td>Muy difíciles de <strong>prevenir</strong> por completo</td>
+</tr>
+<tr>
+<td>Estrategia</td>
+<td>Prevenir (cifrado)</td>
+<td>Detectar y recuperarse</td>
+</tr>
+</tbody>
+</table></div>
+<p>El cifrado no impide el <strong>análisis de tráfico</strong>: aún se ve quién habla con quién, con qué frecuencia y cuánto.</p>
+</section>
+<section id="s1-5"><h3><span>1.5</span> Categorías según lo que se vulnera</h3>
+<p>La comunicación se modela como un flujo entre un origen y un destino. En capa 2 los extremos son direcciones MAC, en capa 3 direcciones IP, en capa 4 puertos y en capa 7 aplicaciones.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Categoría</th>
+<th>Vulnera</th>
+<th>Ejemplos</th>
+<th>Protección</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Interrupción</td>
+<td>Disponibilidad</td>
+<td>DoS, cortes, borrado, fallos de disco</td>
+<td>Redundancia, IDS/IPS, parches</td>
+</tr>
+<tr>
+<td>Interceptación</td>
+<td>Confidencialidad</td>
+<td>Sniffing, pinchar una línea</td>
+<td>Cifrado</td>
+</tr>
+<tr>
+<td>Modificación</td>
+<td>Integridad</td>
+<td>Alterar valores o mensajes</td>
+<td>Hash y firma digital</td>
+</tr>
+<tr>
+<td>Generación o fabricación</td>
+<td>Autenticidad</td>
+<td>Spoofing, correos falsos</td>
+<td>Autenticación</td>
+</tr>
+</tbody>
+</table></div>
+<p>La interrupción se detecta de inmediato. La interceptación, no.</p>
+<p><strong>Spoofing</strong> es suplantar una identidad: IP, MAC, DNS o correo. Recuerda los tamaños: IPv4 32 bits, IPv6 128 bits, MAC 48 bits.</p>
+</section>
+<section id="s1-6"><h3><span>1.6</span> Ataques en la capa de aplicación</h3>
+<ul>
+<li><strong>Desbordamiento de búfer:</strong> se escriben más datos de los previstos.</li>
+<li><strong>Format string:</strong> aprovecha formatos de datos mal definidos.</li>
+<li><strong>XSS:</strong> se cuela código que ejecuta el navegador de la víctima.</li>
+<li><strong>Inyección SQL o LDAP:</strong> la entrada del usuario se interpreta como parte de una consulta.</li>
+</ul>
+<p>La defensa común a los dos últimos es <strong>validar las entradas</strong> y codificar las salidas.</p>
+</section>
+<section id="s1-7"><h3><span>1.7</span> Servicios y mecanismos de seguridad (X.800)</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Servicio</th>
+<th>Garantiza</th>
+<th>Mecanismo típico</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Autenticación</td>
+<td>Que alguien es quien dice ser</td>
+<td>Contraseña, huella, certificado</td>
+</tr>
+<tr>
+<td>Control de acceso</td>
+<td>Que solo entra quien está autorizado</td>
+<td>ACL</td>
+</tr>
+<tr>
+<td>Confidencialidad</td>
+<td>Que nadie ajeno lee los datos</td>
+<td>Cifrado</td>
+</tr>
+<tr>
+<td>Integridad</td>
+<td>Que llegan tal como se enviaron</td>
+<td>Hash, firma digital</td>
+</tr>
+<tr>
+<td>No repudio</td>
+<td>Que nadie niega haber enviado o recibido</td>
+<td>Firma digital, notarización</td>
+</tr>
+<tr>
+<td>Disponibilidad</td>
+<td>Que el servicio no se interrumpe</td>
+<td>Duplicación, RAID, clúster</td>
+</tr>
+</tbody>
+</table></div>
+<p>Un <strong>servicio</strong> se implementa con uno o varios <strong>mecanismos</strong>, y ninguno los cubre todos. Las técnicas criptográficas son el elemento común a muchos. La <strong>defensa en profundidad</strong> superpone capas: datos, aplicación, equipo, red interna, perímetro, seguridad física y concienciación.</p>
+</section>
+<section id="s1-8"><h3><span>1.8</span> Elementos de protección</h3>
+<ul>
+<li><strong>IDS:</strong> detecta intrusiones y avisa. <strong>IPS:</strong> además actúa para frenarlas. HIDS/HIPS vigilan un equipo; NIDS/NIPS, la red (Snort, Suricata).</li>
+<li><strong>DMZ:</strong> red aislada entre la interna e internet, donde van los servidores públicos.</li>
+<li><strong>Redundancia:</strong> dos firewalls, dos líneas de fibra, RAID, SAI. El <strong>backbone</strong> de una organización tiene caminos redundantes.</li>
+<li><strong>802.1X:</strong> control de acceso a la red por puerto; hay que autenticarse para tener conexión.</li>
+<li><strong>Traffic shaping:</strong> reparto del ancho de banda, ligado a la calidad de servicio (QoS).</li>
+<li><strong>Keyjacking y mousejacking:</strong> interceptar teclados y ratones inalámbricos. Los <strong>BadUSB</strong> se hacen pasar por un teclado.</li>
+</ul>
+<blockquote>
+<p><strong>Ojo:</strong> los apuntes escriben «802.11x». El control de acceso por puerto es <strong>802.1X</strong>; 802.11 es la familia Wi-Fi.</p>
+</blockquote>
+</section>
+<section id="s1-9"><h3><span>1.9</span> Preguntas de examen de este tema</h3>
+<ul>
+<li><strong>Exploit:</strong> programa que explota una vulnerabilidad concreta. Es la herramienta; el ataque es usarla.</li>
+<li><strong>Ante un 0-day en tu equipo:</strong> informarte sobre la vulnerabilidad y contenerla. No puedes descargar un parche que no existe, pero tampoco es cierto que no haya nada que hacer.</li>
+<li><strong>CVE frente a CWE:</strong> CVE identifica una vulnerabilidad concreta; CWE es una lista de categorías de debilidades.</li>
+<li><strong>Buffer overflow</strong> se clasifica como ataque de <strong>modificación</strong>. Lo mitigan ASLR, DEP/NX y los <em>stack canaries</em>.</li>
+<li><strong>La repetición</strong> es un ataque <strong>activo</strong>.</li>
+</ul>
+<p><strong>IPv6:</strong> <code>::1</code> es el propio equipo, como 127.0.0.1. Se escribe en 8 grupos de 16 bits en hexadecimal y <code>::</code> abrevia los grupos de ceros seguidos.</p>
+</section>
+</div>
+<div class="blk" id="s3"><h2>Tema 3. Information gathering</h2>
+<ul class="toc"><li><a href="#s3-1" data-c="S3.1">Conceptos</a></li><li><a href="#s3-2" data-c="S3.2">Fuentes abiertas y rangos de red</a></li><li><a href="#s3-3" data-c="S3.3">DNS</a></li><li><a href="#s3-4" data-c="S3.4">Puertos</a></li><li><a href="#s3-5" data-c="S3.5">Idle scan</a></li><li><a href="#s3-6" data-c="S3.6">Fingerprinting</a></li><li><a href="#s3-7" data-c="S3.7">Traceroute y tipos de firewall</a></li><li><a href="#s3-8" data-c="S3.8">Vulnerabilidades, explotación y postexplotación</a></li><li><a href="#s3-9" data-c="S3.9">OWASP Top 10 de aplicaciones web</a></li><li><a href="#s3-10" data-c="S3.10">OWASP Top 10 para LLM</a></li><li><a href="#s3-11" data-c="S3.11">Preguntas de examen de este tema</a></li></ul>
+<section id="s3-1"><h3><span>3.1</span> Conceptos</h3>
+<p>Recopilar información es el primer paso de un ataque, y también de una auditoría autorizada.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Término</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Footprinting</td>
+<td>Recogida inicial de información pública</td>
+</tr>
+<tr>
+<td>Host discovery</td>
+<td>Averiguar qué máquinas están activas</td>
+</tr>
+<tr>
+<td>Port scanning</td>
+<td>Averiguar el estado de los puertos</td>
+</tr>
+<tr>
+<td>Fingerprinting</td>
+<td>Identificar sistema operativo, servicios y versiones</td>
+</tr>
+</tbody>
+</table></div>
+<p>Host discovery, port scanning y fingerprinting forman «la trilogía». El resultado final es un <strong>mapa de red</strong>.</p>
+<ul>
+<li><strong>Pasivo:</strong> no interactúa con el objetivo (webs, blogs, escuchar tráfico).</li>
+<li><strong>Activo:</strong> interactúa con él (escaneos, ingeniería social).</li>
+</ul>
+</section>
+<section id="s3-2"><h3><span>3.2</span> Fuentes abiertas y rangos de red</h3>
+<ul>
+<li><strong>OSINT:</strong> recopilación y análisis de información pública y legalmente accesible. Maltego y Netglub la automatizan.</li>
+<li><strong>Google dorks:</strong> búsquedas avanzadas que revelan información expuesta por error.</li>
+<li><strong>NIC y RIPE:</strong> registran dominios y direccionamiento público. RIPE gestiona las direcciones IP en Europa y RedIRIS da servicio a las universidades españolas.</li>
+<li><strong>Metadatos:</strong> FOCA y Metagoofil los extraen de documentos; Creepy, la ubicación de las fotos.</li>
+<li><strong>Shodan:</strong> buscador de equipos conectados a internet.</li>
+</ul>
+<p><strong>Spider, crawler y scraper:</strong> el spider recorre una web entera; el crawler la analiza e indexa, como un buscador; el scraper extrae solo datos concretos, como precios.</p>
+<p><strong>Defensa:</strong> publicar lo mínimo, limpiar metadatos y formar al personal.</p>
+</section>
+<section id="s3-3"><h3><span>3.3</span> DNS</h3>
+<p>Resolución <strong>directa</strong>: de nombre a IP. <strong>Inversa</strong>: de IP a nombre. El servidor primario mantiene los datos y el secundario los copia mediante una <strong>transferencia de zona</strong>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Registro</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A / AAAA</td>
+<td>Nombre a IPv4 / IPv6</td>
+</tr>
+<tr>
+<td>CNAME</td>
+<td>Alias</td>
+</tr>
+<tr>
+<td>NS</td>
+<td>Servidor de nombres del dominio</td>
+</tr>
+<tr>
+<td>MX</td>
+<td>Servidor de correo</td>
+</tr>
+<tr>
+<td>PTR</td>
+<td>Resolución inversa</td>
+</tr>
+<tr>
+<td>SOA</td>
+<td>Servidor primario de la zona</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Defensa:</strong> permitir la transferencia de zona solo a los secundarios, usar nombres que no revelen la función de la máquina y no crear registros inversos innecesarios. <strong>Cache snooping</strong> es averiguar qué dominios se han consultado mirando la caché del servidor.</p>
+</section>
+<section id="s3-4"><h3><span>3.4</span> Puertos</h3>
+<p>Una conexión se identifica por IP y puerto de origen, e IP y puerto de destino. Hay 65.536 puertos (16 bits).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Rango</th>
+<th>Tipo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 a 1023</td>
+<td>Bien conocidos; suelen exigir privilegios</td>
+</tr>
+<tr>
+<td>1024 a 49151</td>
+<td>Registrados</td>
+</tr>
+<tr>
+<td>49152 a 65535</td>
+<td>Dinámicos o privados</td>
+</tr>
+</tbody>
+</table></div>
+<p>Puertos básicos: 21 FTP, 22 SSH, 23 Telnet, 25 SMTP, 53 DNS, 80 HTTP, 110 POP3, 123 NTP, 143 IMAP, 443 HTTPS, 514 Syslog, 3306 MySQL, 3389 escritorio remoto. El número es un convenio: detrás del 80 puede haber otro servicio.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Estado</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>open</td>
+<td>Hay una aplicación escuchando</td>
+</tr>
+<tr>
+<td>closed</td>
+<td>Accesible, pero sin aplicación</td>
+</tr>
+<tr>
+<td>filtered</td>
+<td>Un filtro impide saber el estado</td>
+</tr>
+<tr>
+<td>unfiltered</td>
+<td>Accesible, pero no se sabe si está abierto o cerrado</td>
+</tr>
+<tr>
+<td>open|filtered y closed|filtered</td>
+<td>No se distingue entre los dos</td>
+</tr>
+</tbody>
+</table></div>
+<p>Nmap es la herramienta de referencia; su motor de scripts usa Lua. Un puerto TCP abierto contesta a un SYN con <strong>SYN/ACK</strong> y uno cerrado con <strong>RST</strong>. En UDP no hay handshake: un puerto cerrado suele provocar un error ICMP y el silencio es ambiguo.</p>
+<p><strong>Principio de defensa:</strong> reducir el número y la complejidad de los servicios ofrecidos reduce las oportunidades de entrar. Conviene escanear la propia red antes de que lo haga otro.</p>
+</section>
+<section id="s3-5"><h3><span>3.5</span> Idle scan</h3>
+<p>Escaneo que usa una tercera máquina («zombi») para que el objetivo no vea la IP real del atacante. Se basa en que algunos sistemas numeran sus paquetes (campo IP ID) de forma <strong>predecible</strong>.</p>
+<p><strong>Defensa:</strong> IP ID no secuencial, firewall con control de estado y routers que descarten paquetes cuya IP de origen no pertenece a su red.</p>
+</section>
+<section id="s3-6"><h3><span>3.6</span> Fingerprinting</h3>
+<p>Cada sistema operativo implementa la pila TCP/IP con pequeñas diferencias (TTL, tamaño de ventana, orden de opciones), y eso permite reconocerlo.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Generación</th>
+<th>Se basa en</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Primera</td>
+<td>Banners en texto (ASCII) de los servicios</td>
+</tr>
+<tr>
+<td>Segunda</td>
+<td>Respuestas TCP/IP</td>
+</tr>
+<tr>
+<td>Tercera</td>
+<td>Respuestas ICMP</td>
+</tr>
+<tr>
+<td>Cuarta</td>
+<td>Capa de aplicación, por ejemplo HTTP</td>
+</tr>
+</tbody>
+</table></div>
+<p>TTL inicial habitual: Linux 64, Windows 128, equipos Cisco 255.</p>
+<p><strong>Defensa (ofuscación):</strong> ocultar o falsear banners (en Apache, <code>ServerTokens</code> y <code>ServerSignature</code>), cambiar el TTL y otros parámetros en <code>/etc/sysctl.conf</code> y filtrar el ICMP innecesario.</p>
+<blockquote>
+<p><strong>Ojo:</strong> unos apuntes definen el TTL como «tamaño de ventana». Son campos distintos: el TTL limita los saltos y la ventana controla el flujo TCP.</p>
+</blockquote>
+</section>
+<section id="s3-7"><h3><span>3.7</span> Traceroute y tipos de firewall</h3>
+<p>Traceroute descubre los routers del camino aumentando el TTL de uno en uno. Si aparecen asteriscos, el tráfico está filtrado o no hubo respuesta.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Tipo de firewall</th>
+<th>Característica</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Router</td>
+<td>Listas de acceso</td>
+</tr>
+<tr>
+<td>NAT</td>
+<td>Filtra y traduce direcciones</td>
+</tr>
+<tr>
+<td>Control de estado</td>
+<td>Comprueba que se respeta el handshake</td>
+</tr>
+<tr>
+<td>Transparente</td>
+<td>Capa 2, sin IP, no aparece en un traceroute</td>
+</tr>
+<tr>
+<td>WAF</td>
+<td>Capa 7, protege aplicaciones web (ModSecurity)</td>
+</tr>
+<tr>
+<td>Nueva generación</td>
+<td>De capa 2 a 7, con prevención de intrusiones</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section id="s3-8"><h3><span>3.8</span> Vulnerabilidades, explotación y postexplotación</h3>
+<ul>
+<li><strong>Análisis de sistemas:</strong> Nessus y OpenVAS. <strong>De aplicaciones web:</strong> Nikto, w3af y OWASP ZAP.</li>
+<li><strong>Exploit:</strong> aprovecha una vulnerabilidad. <strong>Payload:</strong> lo que se ejecuta después. En Metasploit hay <em>single</em> (autónomo), <em>stager</em> (abre la conexión) y <em>stage</em> (carga las utilidades; el más conocido es Meterpreter).</li>
+<li><strong>Escalado de privilegios:</strong> conseguir más permisos en la misma máquina.</li>
+<li><strong>Pivoting:</strong> usar una máquina comprometida para llegar a otras de la red interna.</li>
+<li><strong>Ofuscación:</strong> cambiar el aspecto de un programa sin cambiar lo que hace.</li>
+<li><strong>Pentesting:</strong> ataque autorizado para encontrar fallos antes que otros. El <strong>red team</strong> ataca, el <strong>blue team</strong> defiende y el <strong>purple team</strong> los coordina.</li>
+</ul>
+<p><strong>Defensa:</strong> parches al día, mínimo privilegio, segmentación de red y detección en los equipos.</p>
+</section>
+<section id="s3-9"><h3><span>3.9</span> OWASP Top 10 de aplicaciones web</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>2021</th>
+<th>2025</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Broken access control</td>
+<td>Broken access control</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Cryptographic failures</td>
+<td>Security misconfiguration</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Injection</td>
+<td>Software supply chain failures</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Insecure design</td>
+<td>Cryptographic failures</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Security misconfiguration</td>
+<td>Injection</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Vulnerable and outdated components</td>
+<td>Insecure design</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Identification and authentication failures</td>
+<td>Authentication failures</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Software and data integrity failures</td>
+<td>Software or data integrity failures</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Logging and monitoring failures</td>
+<td>Logging and alerting failures</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Server-side request forgery (SSRF)</td>
+<td>Mishandling of exceptional conditions</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Broken access control:</strong> el usuario llega a lo que no debe. Incluye <em>path traversal</em>, identificadores inseguros y fallos de autorización en API (BOLA para objetos, BFLA para funciones).</li>
+<li><strong>Misconfiguration:</strong> credenciales por defecto, almacenamiento en la nube mal protegido, falta de parches, XXE.</li>
+<li><strong>Injection:</strong> incluye XSS desde 2021.</li>
+</ul>
+<p>Otros proyectos: <strong>Proactive Controls</strong> (los controles que todo desarrollador debería aplicar), <strong>ASVS</strong> (estándar para verificar la seguridad) y <strong>ZAP</strong>. <em>Encoding</em> sustituye caracteres peligrosos por equivalentes (<code>&lt;</code> por <code>&amp;lt;</code>) y <em>escaping</em> les antepone un carácter de escape.</p>
+<blockquote>
+<p><strong>Ojo:</strong> unos apuntes repiten «Supply chain failures» en el puesto 10 de 2025. El décimo es el mal manejo de condiciones excepcionales, y SSRF pasó a formar parte de Broken access control.</p>
+</blockquote>
+</section>
+<section id="s3-10"><h3><span>3.10</span> OWASP Top 10 para LLM</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Riesgo</th>
+<th>Idea</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Prompt injection</td>
+<td>Instrucciones que alteran el comportamiento; directa (del usuario) o indirecta (oculta en archivos o webs)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Sensitive information disclosure</td>
+<td>El modelo revela datos confidenciales</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Supply chain</td>
+<td>Librerías, modelos y datos de terceros</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Data and model poisoning</td>
+<td>Datos de entrenamiento manipulados</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Improper output handling</td>
+<td>No validar lo que genera el modelo</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Excessive agency</td>
+<td>Demasiados permisos para actuar por ti</td>
+</tr>
+<tr>
+<td>7</td>
+<td>System prompt leakage</td>
+<td>Se filtran las instrucciones del sistema</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Vector and embedding weaknesses</td>
+<td>Fallos en bases de datos vectoriales</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Misinformation</td>
+<td>Alucinaciones</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Unbounded consumption</td>
+<td>Uso de recursos sin límite</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Defensa:</strong> validar entradas y salidas, mínimo privilegio y aprobación humana. El <strong>jailbreaking</strong> busca saltarse los mecanismos de seguridad del modelo. La <strong>temperatura</strong> regula precisión frente a creatividad: baja para reducir alucinaciones. <strong>MCP</strong> y <strong>A2A</strong> son estándares para agentes, y <strong>MAESTRO</strong> es un marco de siete capas para analizar su seguridad.</p>
+</section>
+<section id="s3-11"><h3><span>3.11</span> Preguntas de examen de este tema</h3>
+<ul>
+<li>Un escaneo <strong>SYN</strong> es de «media apertura»: no completa el handshake.</li>
+<li>Nmap sin opciones hace host discovery y port scanning, pero <strong>no</strong> fingerprinting.</li>
+<li>En una red local, lo más eficaz para saber si un equipo está activo es una petición <strong>ARP</strong>, porque no depende de ICMP.</li>
+<li><strong>Xprobe</strong> hace fingerprinting con ICMP (tercera generación).</li>
+<li><strong>Shodan</strong> es un motor de búsqueda de equipos y dispositivos.</li>
+<li><strong>XXE</strong> ataca servicios que procesan XML; está dentro de Security misconfiguration.</li>
+<li><em>Network sniffing</em> <strong>no</strong> es una categoría del OWASP Top 10.</li>
+</ul>
+</section>
+</div>
+<div class="blk" id="s4"><h2>Tema 4. Interceptación</h2>
+<ul class="toc"><li><a href="#s4-1" data-c="S4.1">Sniffing</a></li><li><a href="#s4-2" data-c="S4.2">VLAN</a></li><li><a href="#s4-3" data-c="S4.3">STP</a></li><li><a href="#s4-4" data-c="S4.4">ARP spoofing</a></li><li><a href="#s4-5" data-c="S4.5">Otros ataques en red local</a></li><li><a href="#s4-6" data-c="S4.6">DNSSEC y DoT</a></li><li><a href="#s4-7" data-c="S4.7">HTTPS, SSL stripping y HSTS</a></li><li><a href="#s4-8" data-c="S4.8">Sesiones y cookies</a></li><li><a href="#s4-9" data-c="S4.9">Monitorizar el tráfico propio</a></li><li><a href="#s4-10" data-c="S4.10">SIEM, EDR y NDR</a></li><li><a href="#s4-11" data-c="S4.11">Subprotocolos de TLS y DNS cifrado</a></li><li><a href="#s4-12" data-c="S4.12">Preguntas de examen de este tema</a></li></ul>
+<section id="s4-1"><h3><span>4.1</span> Sniffing</h3>
+<p>Capturar el tráfico de una red. Tiene usos legítimos: auditoría, análisis forense, rendimiento y detección de intrusiones. Tcpdump funciona en línea de comandos y Wireshark tiene interfaz gráfica.</p>
+<ul>
+<li>Sin cifrar (HTTP, FTP, Telnet) se lee todo. Cifrado (HTTPS, SSH), no.</li>
+<li>La autenticación <strong>Basic</strong> solo codifica en base64: no aporta seguridad.</li>
+<li><strong>Modo normal:</strong> la tarjeta acepta solo lo dirigido a ella. <strong>Promiscuo:</strong> acepta todo lo que le llega. <strong>Monitor:</strong> en Wi-Fi, captura sin asociarse al punto de acceso.</li>
+</ul>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Medio</th>
+<th>Quién recibe el tráfico</th>
+<th>Dominios de colisión</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Compartido (hub, Wi-Fi)</td>
+<td>Todos los equipos</td>
+<td>Uno</td>
+</tr>
+<tr>
+<td>Conmutado (switch)</td>
+<td>Solo el destinatario</td>
+<td>Uno por puerto</td>
+</tr>
+</tbody>
+</table></div>
+<p>En una red con switches sigue habiendo un único <strong>dominio de difusión</strong>. Para dividirlo se usan routers o VLAN.</p>
+</section>
+<section id="s4-2"><h3><span>4.2</span> VLAN</h3>
+<p>Redes lógicas independientes sobre la misma red física. <strong>802.1Q</strong> añade una etiqueta de 4 bytes a la trama con el número de VLAN.</p>
+<ul>
+<li><strong>Puerto de acceso:</strong> pertenece a una sola VLAN; ahí van los equipos finales.</li>
+<li><strong>Puerto troncal (trunk):</strong> transporta varias VLAN entre conmutadores.</li>
+</ul>
+<p><strong>VLAN hopping</strong> es saltar a una VLAN ajena sin pasar por el router, así que evita los firewalls de capa 3.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Variante</th>
+<th>Idea</th>
+<th>Defensa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Switch spoofing</td>
+<td>Un equipo se hace pasar por conmutador</td>
+<td>No negociar troncales automáticamente</td>
+</tr>
+<tr>
+<td>Double tagging</td>
+<td>La trama lleva dos etiquetas</td>
+<td>No usar la VLAN nativa en puertos de equipos</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section id="s4-3"><h3><span>4.3</span> STP</h3>
+<p>El <strong>Spanning Tree Protocol</strong> evita bucles en redes con caminos redundantes. Los conmutadores intercambian tramas <strong>BPDU</strong> y eligen un <strong>root bridge</strong>: gana la prioridad más baja y, si empatan, la MAC más baja.</p>
+<p><strong>Riesgo:</strong> si un equipo cualquiera puede enviar BPDU, puede hacerse elegir root bridge y recibir el tráfico. <strong>Defensa:</strong> Root Guard, BPDU Guard y BPDU Filtering. Yersinia es la herramienta conocida para auditar protocolos de capa 2.</p>
+<blockquote>
+<p><strong>Ojo:</strong> unos apuntes escriben «Root Bridge War» y «BPDU War». El nombre correcto es <strong>Guard</strong>.</p>
+</blockquote>
+</section>
+<section id="s4-4"><h3><span>4.4</span> ARP spoofing</h3>
+<p>ARP traduce IP a MAC y no autentica las respuestas. En el ARP spoofing (o <em>poisoning</em>) el atacante asocia su MAC a la IP de otro, normalmente el router, y queda en medio: es un <strong>man in the middle</strong> (MITM). Puede afectar a los dos sentidos o solo a uno (<em>oneway</em>).</p>
+<p><strong>Detección:</strong> dos IP con la misma MAC en la tabla ARP, respuestas ARP que nadie pidió, avisos de IP duplicada en Wireshark, y herramientas como arpwatch, NAST, ArpON o Snort.</p>
+<p><strong>Prevención:</strong> entradas ARP estáticas y Dynamic ARP Inspection en los conmutadores. En IPv6 no hay ARP: lo sustituye <strong>NDP</strong>, que también se puede suplantar; su versión protegida es <strong>SEND</strong>.</p>
+</section>
+<section id="s4-5"><h3><span>4.5</span> Otros ataques en red local</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Ataque</th>
+<th>Idea</th>
+<th>Defensa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MAC flooding</td>
+<td>Llenar la tabla CAM para que un switch se comporte como un hub</td>
+<td>Port security, unicast flooding protection</td>
+</tr>
+<tr>
+<td>Port stealing</td>
+<td>Engañar al switch sobre en qué puerto está una MAC</td>
+<td>Port security</td>
+</tr>
+<tr>
+<td>ICMP redirect</td>
+<td>Anunciarse como mejor ruta; MITM parcial</td>
+<td>No aceptar redirects</td>
+</tr>
+<tr>
+<td>DHCP spoofing</td>
+<td>Hacer de servidor DHCP; MITM parcial</td>
+<td>DHCP snooping</td>
+</tr>
+<tr>
+<td>DNS spoofing</td>
+<td>Falsear la resolución de nombres</td>
+<td>DNSSEC, DoT</td>
+</tr>
+</tbody>
+</table></div>
+<p>La <strong>tabla CAM</strong> relaciona MAC con puertos. Port stealing engaña al conmutador; ARP spoofing, a los equipos.</p>
+<p><strong>DHCP snooping</strong> solo admite respuestas de servidor DHCP por los puertos marcados como de confianza.</p>
+<p><strong>Port security</strong> limita las MAC permitidas por puerto. Modos ante una violación:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Modo</th>
+<th>Descarta tráfico</th>
+<th>Avisa</th>
+<th>Desactiva el puerto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Protect</td>
+<td>Sí</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Restrict</td>
+<td>Sí</td>
+<td>Sí</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Shutdown</td>
+<td>Sí</td>
+<td>Sí</td>
+<td>Sí</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>Ojo:</strong> en los apuntes manuscritos parece que el aviso SNMP corresponde a <em>protect</em>. En los equipos Cisco el que avisa sin cerrar el puerto es <em>restrict</em>.</p>
+</blockquote>
+</section>
+<section id="s4-6"><h3><span>4.6</span> DNSSEC y DoT</h3>
+<ul>
+<li><strong>DNSSEC:</strong> firma digitalmente las respuestas. Da autenticidad e integridad, <strong>no confidencialidad</strong>.</li>
+<li><strong>DoT:</strong> DNS sobre TLS. Cifra la consulta.</li>
+</ul>
+</section>
+<section id="s4-7"><h3><span>4.7</span> HTTPS, SSL stripping y HSTS</h3>
+<p>En un MITM sobre HTTPS el atacante presenta un certificado falso y el navegador avisa, porque no lo firma una autoridad de confianza. El <strong>SSL stripping</strong> evita ese aviso: la víctima habla en HTTP con el intermediario y este en HTTPS con el servidor.</p>
+<p><strong>HSTS</strong> obliga al navegador a usar siempre HTTPS con ese dominio durante un tiempo, normalmente un año. Su punto débil es la <strong>primera conexión</strong>, y también depende de que el reloj del equipo sea correcto.</p>
+</section>
+<section id="s4-8"><h3><span>4.8</span> Sesiones y cookies</h3>
+<p>HTTP no guarda estado, así que las sesiones se mantienen con un identificador, normalmente en una cookie. <strong>Hijacking</strong> es el robo de la sesión; <strong>sidejacking</strong>, el robo de la cookie de autenticación.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Cookies</th>
+<th>localStorage</th>
+<th>sessionStorage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tamaño</td>
+<td>Unos 4 KB</td>
+<td>Megas</td>
+<td>Megas</td>
+</tr>
+<tr>
+<td>Duración</td>
+<td>Hasta su fecha de expiración</td>
+<td>Persistente</td>
+<td>Hasta cerrar la pestaña</td>
+</tr>
+</tbody>
+</table></div>
+<p>Las <strong>supercookies</strong> o cookies persistentes usan otros almacenes para seguir identificando al usuario aunque borre las normales.</p>
+<blockquote>
+<p><strong>Ojo:</strong> en un cuaderno se lee «48 KB» para las cookies. El límite habitual es de unos <strong>4 KB</strong>.</p>
+</blockquote>
+</section>
+<section id="s4-9"><h3><span>4.9</span> Monitorizar el tráfico propio</h3>
+<ul>
+<li><strong>Port mirroring (SPAN):</strong> copia el tráfico de unos puertos a otro para analizarlo. Riesgo: cuello de botella.</li>
+<li><strong>TAP:</strong> hardware transparente que copia el tráfico; si se apaga, el tráfico sigue pasando.</li>
+<li><strong>Bonding (LAG, EtherChannel):</strong> agrupa tarjetas de red para ganar ancho de banda y tolerancia a fallos.</li>
+</ul>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Modo</th>
+<th>Comportamiento</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Round robin</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Una activa y otra de respaldo</td>
+</tr>
+<tr>
+<td>2</td>
+<td>XOR entre las MAC</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Broadcast por todas</td>
+</tr>
+<tr>
+<td>4</td>
+<td>802.3ad, agregación dinámica</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Balanceo solo en transmisión</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Balanceo en transmisión y recepción</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>Ojo:</strong> unos apuntes mezclan port mirroring con puertos trunk. El mirroring <strong>copia</strong> tráfico, el bonding <strong>agrupa</strong> enlaces y el trunk 802.1Q <strong>transporta varias VLAN</strong>.</p>
+</blockquote>
+</section>
+<section id="s4-10"><h3><span>4.10</span> SIEM, EDR y NDR</h3>
+<ul>
+<li><strong>SIEM:</strong> centraliza y correlaciona los logs (Splunk, Prelude, LogRhythm).</li>
+<li><strong>EDR:</strong> agentes en los equipos. <strong>NDR:</strong> análisis del tráfico de red.</li>
+</ul>
+<p>Los tres forman el triángulo de seguridad y se gestionan desde un <strong>SOC</strong>. Con volúmenes enormes se usan sistemas distribuidos como Apache Hadoop, con su sistema de ficheros HDFS. Para reputación de IP, URL y archivos: Google Safe Browsing, VirusTotal o URLVoid.</p>
+</section>
+<section id="s4-11"><h3><span>4.11</span> Subprotocolos de TLS y DNS cifrado</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Subprotocolo</th>
+<th>Función</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Record</td>
+<td>Fragmenta y cifra los datos</td>
+</tr>
+<tr>
+<td>Handshake</td>
+<td>Negocia versión, algoritmos y claves, y autentica</td>
+</tr>
+<tr>
+<td>Change Cipher Spec</td>
+<td>Señala que se empiezan a usar los parámetros negociados</td>
+</tr>
+<tr>
+<td>Alert</td>
+<td>Transmite avisos y errores</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>DoT</strong> usa el puerto 853 y <strong>DoH</strong> (DNS sobre HTTPS), el 443.</p>
+</section>
+<section id="s4-12"><h3><span>4.12</span> Preguntas de examen de este tema</h3>
+<ul>
+<li>Las entradas ARP estáticas <strong>no</strong> impiden el MAC flooding: protegen la caché ARP del equipo, no la tabla CAM del switch.</li>
+<li><strong>SSL stripping</strong> es un ataque de <strong>modificación</strong>.</li>
+<li><strong>LAG</strong> agrupa enlaces. Su protocolo estándar es LACP (802.3ad) y EtherChannel es el nombre de Cisco.</li>
+<li>En IPv6 el objetivo del spoofing equivalente a ARP es <strong>NDP</strong>.</li>
+</ul>
+<blockquote>
+<p><strong>Ojo:</strong> los apuntes no coinciden en cómo se esquiva HSTS. Unos dicen que <em>sslstrip2</em> manipula la hora; otros, que eso lo hace <em>Delorean</em> y que sslstrip2 cambia los nombres de dominio. Lo segundo es lo correcto.</p>
+</blockquote>
+</section>
+</div>
+<div class="blk" id="s5"><h2>Tema 5. Ocultación y privacidad</h2>
+<ul class="toc"><li><a href="#s5-1" data-c="S5.1">NAT, proxy y VPN</a></li><li><a href="#s5-2" data-c="S5.2">Tor</a></li><li><a href="#s5-3" data-c="S5.3">Privacidad en el navegador</a></li><li><a href="#s5-4" data-c="S5.4">Seguridad Wi-Fi</a></li><li><a href="#s5-5" data-c="S5.5">Contraseñas</a></li><li><a href="#s5-6" data-c="S5.6">Otras protecciones</a></li><li><a href="#s5-7" data-c="S5.7">Preguntas de examen de este tema</a></li></ul>
+<section id="s5-1"><h3><span>5.1</span> NAT, proxy y VPN</h3>
+<ul>
+<li><strong>NAT:</strong> varias IP privadas salen con una pública. <strong>No da ocultación ni privacidad:</strong> el proveedor guarda registros.</li>
+<li><strong>Proxy:</strong> intermediario; el destino ve la IP del proxy. HTTP (solo web) o SOCKS (cualquier servicio). También sirve para filtrar y como caché. Squid es el más habitual.</li>
+<li><strong>VPN:</strong> túnel cifrado hasta un servidor. La confianza se traslada a quien la gestiona.</li>
+</ul>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Tipo de proxy</th>
+<th>Comportamiento</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Transparente</td>
+<td>Revela tu IP en las cabeceras; se usa como caché y filtro</td>
+</tr>
+<tr>
+<td>Anónimo</td>
+<td>Oculta tu IP, pero se nota que hay un proxy</td>
+</tr>
+<tr>
+<td>Alto anonimato (élite)</td>
+<td>Oculta tu IP y que hay un proxy</td>
+</tr>
+<tr>
+<td>Ruidoso</td>
+<td>Pone datos falsos en las cabeceras</td>
+</tr>
+</tbody>
+</table></div>
+<p>La cabecera <strong>X-Forwarded-For</strong> registra las IP por las que pasa la petición. Quien gestiona el proxy puede leer lo que no vaya cifrado.</p>
+<p><strong>Honeypot:</strong> máquina trampa que registra cómo actúan los atacantes.</p>
+</section>
+<section id="s5-2"><h3><span>5.2</span> Tor</h3>
+<p>Red de anonimato de tipo cebolla. El cliente (<strong>onion proxy</strong>) consulta un directorio de nodos y elige un circuito de <strong>tres onion routers</strong>: entrada, intermedio y salida. El circuito cambia cada 10 minutos aproximadamente.</p>
+<p>El mensaje se cifra en capas, una por nodo, y cada nodo quita la suya. Cada nodo solo conoce al anterior y al siguiente, así que ninguno ve a la vez origen y destino.</p>
+<p><strong>No es cifrado de extremo a extremo:</strong> entre el nodo de salida y el destino el tráfico va como se creó. Por eso hay que usar HTTPS.</p>
+<ul>
+<li><strong>Tails:</strong> sistema operativo que envía todo por Tor. <strong>Whonix</strong> y <strong>Tortilla:</strong> lo hacen con máquinas virtuales. <strong>Orbot:</strong> para Android.</li>
+<li><strong>Servicios ocultos:</strong> direcciones <code>.onion</code> de 56 caracteres en base 32, accesibles solo desde Tor.</li>
+<li><strong>Otras redes:</strong> I2P, Freenet, ZeroNet, Lokinet.</li>
+</ul>
+<blockquote>
+<p><strong>Ojo:</strong> los apuntes llaman <em>deep web</em> a los .onion. La deep web es todo lo que no indexan los buscadores; los .onion son la <em>dark web</em>, una parte de ella.</p>
+</blockquote>
+</section>
+<section id="s5-3"><h3><span>5.3</span> Privacidad en el navegador</h3>
+<p>Ocultar la IP no basta: los scripts y las cookies también identifican. Ayudan Tor Browser, bloqueadores de anuncios, NoScript (bloquea scripts salvo en sitios permitidos) y Lightbeam (mostraba los rastreadores). <strong>DNS leak:</strong> las consultas DNS se escapan fuera de la VPN.</p>
+<blockquote>
+<p><strong>Ojo:</strong> los apuntes recomiendan la extensión HTTPS Everywhere. Está retirada porque los navegadores ya incluyen el modo «solo HTTPS».</p>
+</blockquote>
+</section>
+<section id="s5-4"><h3><span>5.4</span> Seguridad Wi-Fi</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Protocolo</th>
+<th>Cifrado</th>
+<th>Estado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>WEP</td>
+<td>RC4, clave estática e IV de 24 bits</td>
+<td>Roto</td>
+</tr>
+<tr>
+<td>WPA</td>
+<td>RC4 con TKIP, claves dinámicas</td>
+<td>Obsoleto</td>
+</tr>
+<tr>
+<td>WPA2</td>
+<td>AES-CCMP</td>
+<td>El más extendido</td>
+</tr>
+<tr>
+<td>WPA3</td>
+<td>SAE (Dragonfly)</td>
+<td>El recomendado</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Handshake de WPA2:</strong> cuatro mensajes en los que cliente y punto de acceso demuestran que conocen la clave sin enviarla. De la <strong>PMK</strong> (derivada de la contraseña), dos números aleatorios y las dos MAC sale la <strong>PTK</strong>, que cifra el tráfico individual. La <strong>GTK</strong> cifra el de grupo y el <strong>MIC</strong> comprueba la integridad.</p>
+<p>Quien captura el handshake puede probar contraseñas sin conexión. <strong>Defensa:</strong> contraseña larga y poco predecible, o WPA3.</p>
+<ul>
+<li><strong>WPS:</strong> el PIN se comprobaba en dos mitades, lo que reducía las combinaciones de 10 millones a unas <strong>11.000</strong>. Solución: desactivarlo.</li>
+<li><strong>KRACK:</strong> fuerza a reinstalar una clave ya usada en WPA2. No revela la contraseña. Se corrige con parches.</li>
+<li><strong>WPA3:</strong> resiste los ataques de diccionario sin conexión y protege las tramas de gestión. Dragonblood fue una vulnerabilidad, ya parcheada.</li>
+<li><strong>Ocultar el SSID o filtrar por MAC</strong> aporta poca seguridad: ambos datos se pueden observar.</li>
+</ul>
+<blockquote>
+<p><strong>Ojo:</strong> unos apuntes intercambian el cifrado de WPA3. <em>Personal</em> usa AES-128 en modo CCM; el modo de 192 bits de <em>Enterprise</em> usa AES-256 en modo GCM. También dicen que KRACK permite conectarse sin contraseña, y no es así.</p>
+</blockquote>
+</section>
+<section id="s5-5"><h3><span>5.5</span> Contraseñas</h3>
+<p>En Linux los hashes están en <code>/etc/shadow</code> con el formato <code>$tipo$salt$hash</code>.</p>
+<ul>
+<li><strong>Salt:</strong> valor aleatorio que hace que dos contraseñas iguales tengan hashes distintos. Inutiliza las <strong>rainbow tables</strong> (tablas de hashes precalculados).</li>
+<li><strong>Rounds:</strong> repetir el hash muchas veces para que cada intento sea más lento.</li>
+</ul>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Cracking</th>
+<th>Guessing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dónde</td>
+<td>Sin conexión, sobre los hashes</td>
+<td>En línea, contra el servicio</td>
+</tr>
+<tr>
+<td>Velocidad</td>
+<td>Muy rápido (GPU)</td>
+<td>Lento</td>
+</tr>
+<tr>
+<td>Rastro</td>
+<td>Ninguno en el servicio</td>
+<td>Muchos logs</td>
+</tr>
+<tr>
+<td>Herramientas conocidas</td>
+<td>John the Ripper, Hashcat</td>
+<td>Hydra, Medusa</td>
+</tr>
+<tr>
+<td>Defensa</td>
+<td>Salt, muchas rondas, contraseñas largas</td>
+<td>Fail2ban, OSSEC, límite de intentos, captcha</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section id="s5-6"><h3><span>5.6</span> Otras protecciones</h3>
+<ul>
+<li><strong>GRUB:</strong> sin contraseña, quien tenga acceso físico puede cambiar el arranque y entrar como administrador. Se protege con una contraseña cifrada (PBKDF2).</li>
+<li><strong>Borrado seguro:</strong> <code>rm</code> y el formateo no destruyen los datos. <code>shred</code>, <code>srm</code> y <code>wipe</code> los sobrescriben varias veces.</li>
+<li><strong>TEMPEST:</strong> espionaje a través de emisiones electromagnéticas, y las medidas para evitarlo.</li>
+<li><strong>Port knocking:</strong> el puerto permanece cerrado hasta recibir una secuencia secreta de paquetes. Es un complemento, no sustituye a la autenticación.</li>
+<li><strong>Túneles:</strong> SSH o DNS pueden transportar otro tráfico y saltarse un filtro que solo mira puertos. Se detectan inspeccionando el contenido y vigilando volúmenes anómalos.</li>
+</ul>
+</section>
+<section id="s5-7"><h3><span>5.7</span> Preguntas de examen de este tema</h3>
+<p><strong>Prefijos de <code>/etc/shadow</code>:</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Prefijo</th>
+<th>Algoritmo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>$1$</code></td>
+<td>MD5</td>
+</tr>
+<tr>
+<td><code>$2a$</code>, <code>$2b$</code>, <code>$2y$</code></td>
+<td>bcrypt</td>
+</tr>
+<tr>
+<td><code>$5$</code></td>
+<td>SHA-256</td>
+</tr>
+<tr>
+<td><code>$6$</code></td>
+<td>SHA-512 (5000 rondas por defecto)</td>
+</tr>
+<tr>
+<td><code>$y$</code></td>
+<td>yescrypt</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Una cadena que empieza por <code>$6$</code> es un hash de contraseña, no un certificado ni una clave SSH.</li>
+<li>Un proxy <strong>transparente</strong> no da anonimato. Que falte X-Forwarded-For <strong>no</strong> demuestra que haya un proxy.</li>
+<li>En Tor hay dos entidades: <strong>onion router</strong> y <strong>onion proxy</strong>. Usa tres nodos y no es infalible.</li>
+<li><strong>Outproxy:</strong> salir a internet abierto, como en Tor. <strong>Inproxy:</strong> servicios internos, como en I2P.</li>
+<li>La <strong>PMK</strong> no es la contraseña: se deriva de ella y del SSID.</li>
+<li>El PIN de WPS tiene 8 dígitos, pero el último es de control.</li>
+<li><strong>BeEF</strong> ataca navegadores, no servidores.</li>
+</ul>
+</section>
+</div>
+<div class="blk" id="s6"><h2>Tema 6. D[D]oS</h2>
+<ul class="toc"><li><a href="#s6-1" data-c="S6.1">Definición y tipos</a></li><li><a href="#s6-2" data-c="S6.2">Ataques lógicos clásicos</a></li><li><a href="#s6-3" data-c="S6.3">Smurf y fraggle</a></li><li><a href="#s6-4" data-c="S6.4">SYN flood</a></li><li><a href="#s6-5" data-c="S6.5">Parámetros defensivos de Linux</a></li><li><a href="#s6-6" data-c="S6.6">Ataques en capa 7 y servidores web</a></li><li><a href="#s6-7" data-c="S6.7">DDoS y botnets</a></li><li><a href="#s6-8" data-c="S6.8">Wi-Fi: disponibilidad y bandas</a></li><li><a href="#s6-9" data-c="S6.9">Preguntas de examen de este tema</a></li></ul>
+<section id="s6-1"><h3><span>6.1</span> Definición y tipos</h3>
+<p>Un <strong>DoS</strong> niega a los usuarios legítimos el uso de un servicio. En un <strong>DDoS</strong> el ataque llega desde muchas máquinas a la vez.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Idea</th>
+<th>Solución</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lógico o semántico</td>
+<td>Explota una vulnerabilidad</td>
+<td>Parchear</td>
+</tr>
+<tr>
+<td>Inundación (flooding)</td>
+<td>Agota recursos con mucho tráfico</td>
+<td>Filtrar, limitar, repartir carga</td>
+</tr>
+</tbody>
+</table></div>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Directo</th>
+<th>Reflectivo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Camino</td>
+<td>Del atacante a la víctima</td>
+<td>Terceros responden a la víctima</td>
+</tr>
+<tr>
+<td>Factor de amplificación</td>
+<td>1</td>
+<td>Tantas respuestas como equipos contesten</td>
+</tr>
+</tbody>
+</table></div>
+<p>El reflectivo necesita <strong>IP spoofing</strong>: la víctima figura como origen de las peticiones.</p>
+<p>Es delito en España, con penas de hasta 3 años de prisión.</p>
+<blockquote>
+<p><strong>Ojo:</strong> los apuntes citan el artículo 264 del Código Penal. Desde la reforma de 2015 la interrupción de sistemas está en el <strong>264 bis</strong>.</p>
+</blockquote>
+</section>
+<section id="s6-2"><h3><span>6.2</span> Ataques lógicos clásicos</h3>
+<ul>
+<li><strong>Ping of death:</strong> paquete que, al reensamblarse, supera el máximo de IPv4 (65.535 bytes).</li>
+<li><strong>Teardrop:</strong> fragmentos que se solapan.</li>
+<li><strong>LAND:</strong> origen y destino son la propia víctima.</li>
+</ul>
+<p>Los sistemas actuales no son vulnerables.</p>
+<p><strong>Fork bomb:</strong> proceso que se multiplica sin fin. Se evita con <strong>cuotas</strong> de procesos por usuario (<code>ulimit</code>).</p>
+</section>
+<section id="s6-3"><h3><span>6.3</span> Smurf y fraggle</h3>
+<p>En <strong>smurf</strong>, peticiones ICMP a la dirección de broadcast con la IP de la víctima como origen: toda la red le contesta. <strong>Fraggle</strong> es lo mismo con UDP.</p>
+<p><strong>Defensa:</strong> los routers no reenvían broadcast externo, los equipos no contestan a ping de broadcast y se comprueba el origen de los paquetes.</p>
+</section>
+<section id="s6-4"><h3><span>6.4</span> SYN flood</h3>
+<p>Se envían muchos SYN sin completar el handshake. Cada uno ocupa una entrada en la <strong>TCB</strong>, la estructura que guarda las conexiones, hasta llenarla.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Defensa</th>
+<th>Cómo funciona</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SYN cookies</td>
+<td>Codifica los datos en el número de secuencia; no reserva memoria hasta el ACK final</td>
+</tr>
+<tr>
+<td>SYN cache</td>
+<td>Guarda solo lo mínimo de cada conexión a medias</td>
+</tr>
+<tr>
+<td>SYN proxy</td>
+<td>Un intermediario completa el handshake y solo entonces pasa la conexión</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section id="s6-5"><h3><span>6.5</span> Parámetros defensivos de Linux</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Parámetro (<code>/proc/sys/net/ipv4/</code>)</th>
+<th>Valor</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>icmp_echo_ignore_broadcasts</code></td>
+<td>1</td>
+<td>No responde a ping de broadcast</td>
+</tr>
+<tr>
+<td><code>icmp_echo_ignore_all</code></td>
+<td>1</td>
+<td>No responde a ningún ping</td>
+</tr>
+<tr>
+<td><code>conf/all/rp_filter</code></td>
+<td>1 o 2</td>
+<td>Comprueba el origen; 1 estricto, 2 laxo</td>
+</tr>
+<tr>
+<td><code>tcp_syncookies</code></td>
+<td>1</td>
+<td>Activa SYN cookies</td>
+</tr>
+<tr>
+<td><code>tcp_max_syn_backlog</code></td>
+<td>Mayor</td>
+<td>Más conexiones a medias</td>
+</tr>
+<tr>
+<td><code>tcp_synack_retries</code></td>
+<td>Menor</td>
+<td>Libera antes las conexiones a medias</td>
+</tr>
+<tr>
+<td><code>conf/all/accept_redirects</code></td>
+<td>0</td>
+<td>No acepta ICMP redirects</td>
+</tr>
+<tr>
+<td><code>ip_forward</code></td>
+<td>0</td>
+<td>El equipo no reenvía tráfico ajeno</td>
+</tr>
+</tbody>
+</table></div>
+<p>Para que sean permanentes se escriben en <code>/etc/sysctl.conf</code>.</p>
+<blockquote>
+<p><strong>Ojo:</strong> <code>tcp_synack_retries</code> es el <strong>número de reintentos</strong>, no segundos. Y unos apuntes dan al revés el valor de <code>icmp_echo_ignore_broadcasts</code>: con 1 <strong>no</strong> responde.</p>
+</blockquote>
+</section>
+<section id="s6-6"><h3><span>6.6</span> Ataques en capa 7 y servidores web</h3>
+<p>Los ataques lentos ocupan conexiones con muy poco ancho de banda:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Ataque</th>
+<th>Qué alarga</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Slowloris (slow headers)</td>
+<td>El envío de las cabeceras</td>
+</tr>
+<tr>
+<td>Slow POST</td>
+<td>El envío del cuerpo</td>
+</tr>
+<tr>
+<td>Slow read</td>
+<td>La lectura de la respuesta</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Defensa en Apache:</strong> bajar el <code>Timeout</code>, <code>mod_reqtimeout</code>, <code>mod_antiloris</code>, <code>mod_evasive</code> (límites por IP) y <code>mod_security</code> (WAF).</p>
+<p><strong>Arquitectura:</strong> reverse proxy, balanceador de carga, acelerador o caché (Varnish) y centros de limpieza de tráfico en la nube. En la DMZ, <strong>port isolation</strong> impide que un servidor comprometido alcance a los demás. JMeter, SoapUI y ApacheBench sirven para pruebas de carga.</p>
+</section>
+<section id="s6-7"><h3><span>6.7</span> DDoS y botnets</h3>
+<ul>
+<li><strong>Agentes (bots o zombis):</strong> equipos infectados que lanzan el tráfico.</li>
+<li><strong>Handler:</strong> programa que los controla.</li>
+<li><strong>Fases:</strong> reclutamiento, infección y ataque.</li>
+</ul>
+<p>Mirai infectó sobre todo dispositivos IoT en 2016. <strong>Listas de reputación:</strong> Spamhaus mantiene SBL (origen de spam), XBL (equipos comprometidos), PBL (IP que no deberían enviar correo) y ZEN, que las combina.</p>
+</section>
+<section id="s6-8"><h3><span>6.8</span> Wi-Fi: disponibilidad y bandas</h3>
+<p>La <strong>desautenticación</strong> expulsa a los clientes falsificando tramas de gestión. La defensa es <strong>802.11w</strong>, que las protege, y es obligatoria en WPA3. Acrylic sirve para monitorizar y OWISAM es una metodología de auditoría Wi-Fi.</p>
+<p><strong>RSSI:</strong> potencia recibida. Cuanto más cerca de 0, mejor; por debajo de -70 dBm empieza a fallar.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>2,4 GHz</th>
+<th>5 GHz</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Canales</td>
+<td>Solapados; se usan 1, 6 y 11</td>
+<td>Sin solapamiento a 20 MHz</td>
+</tr>
+<tr>
+<td>Alcance</td>
+<td>Mayor</td>
+<td>Menor</td>
+</tr>
+</tbody>
+</table></div>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Estándar</th>
+<th>Banda</th>
+<th>Velocidad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>802.11a</td>
+<td>5 GHz</td>
+<td>54 Mbit/s</td>
+</tr>
+<tr>
+<td>802.11b</td>
+<td>2,4 GHz</td>
+<td>11 Mbit/s</td>
+</tr>
+<tr>
+<td>802.11g</td>
+<td>2,4 GHz</td>
+<td>54 Mbit/s</td>
+</tr>
+<tr>
+<td>802.11n (Wi-Fi 4)</td>
+<td>2,4 y 5 GHz</td>
+<td>300 Mbit/s o más</td>
+</tr>
+<tr>
+<td>802.11ac (Wi-Fi 5)</td>
+<td>5 GHz</td>
+<td>1,3 Gbit/s</td>
+</tr>
+<tr>
+<td>802.11ax (Wi-Fi 6)</td>
+<td>2,4 y 5 GHz</td>
+<td>Varios Gbit/s</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>Ojo:</strong> los apuntes dan 11 canales y 13 canales en 2,4 GHz. En Europa son 13; 11 es lo habitual en Estados Unidos.</p>
+</blockquote>
+</section>
+<section id="s6-9"><h3><span>6.9</span> Preguntas de examen de este tema</h3>
+<ul>
+<li><strong>LAND</strong> usa la misma IP y el mismo puerto en origen y destino. <strong>No</strong> se basa en fragmentación.</li>
+<li><strong>Smurf</strong> es reflectivo, no directo.</li>
+<li><strong>Traffic shaping</strong> regula cuándo se envía el tráfico para suavizar picos; <strong>packet shaping</strong> actúa sobre paquetes según su tipo.</li>
+<li><strong>mbox</strong> guarda todo el correo de una carpeta en un solo archivo; <strong>Maildir</strong>, un archivo por mensaje.</li>
+</ul>
+<blockquote>
+<p><strong>Ojo:</strong> hay dos definiciones de factor de amplificación. Unos apuntes cuentan paquetes recibidos por cada paquete enviado; otros dividen el tamaño de la respuesta entre el de la petición. La segunda es la habitual en DNS o NTP.</p>
+</blockquote>
+</section>
+</div>
+<div class="blk" id="s7"><h2>Tema 7. Firewalling</h2>
+<ul class="toc"><li><a href="#s7-1" data-c="S7.1">Qué hace un firewall</a></li><li><a href="#s7-2" data-c="S7.2">Tipos de filtrado</a></li><li><a href="#s7-3" data-c="S7.3">Arquitecturas</a></li><li><a href="#s7-4" data-c="S7.4">Herramientas en Linux</a></li><li><a href="#s7-5" data-c="S7.5">Tablas y cadenas</a></li><li><a href="#s7-6" data-c="S7.6">Reglas</a></li><li><a href="#s7-7" data-c="S7.7">Control de estado</a></li><li><a href="#s7-8" data-c="S7.8">Extensiones y buenas prácticas</a></li><li><a href="#s7-9" data-c="S7.9">Preguntas de examen de este tema</a></li></ul>
+<section id="s7-1"><h3><span>7.1</span> Qué hace un firewall</h3>
+<p>Filtra el tráfico entre zonas de confianza y zonas hostiles. Idealmente todo el tráfico pasa por él, solo continúa el autorizado y él mismo es inatacable.</p>
+<p><strong>Limitaciones:</strong> no protege de lo que no lo atraviesa, como ataques internos o una memoria USB infectada. Debe formar parte de una política global.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Política por defecto</th>
+<th>Regla</th>
+<th>Consecuencia</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Restrictiva</td>
+<td>Lo no permitido está prohibido</td>
+<td>Más segura, más incómoda</td>
+</tr>
+<tr>
+<td>Permisiva</td>
+<td>Lo no prohibido está permitido</td>
+<td>Más cómoda, poco segura</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section id="s7-2"><h3><span>7.2</span> Tipos de filtrado</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Sin estado</th>
+<th>Con estado</th>
+<th>De aplicación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mira</td>
+<td>Cada paquete por separado</td>
+<td>El paquete en su conexión</td>
+<td>El contenido (capa 7)</td>
+</tr>
+<tr>
+<td>Velocidad</td>
+<td>La mayor</td>
+<td>Intermedia</td>
+<td>La menor</td>
+</tr>
+<tr>
+<td>Seguridad</td>
+<td>La menor</td>
+<td>Mayor</td>
+<td>Detecta ataques de aplicación</td>
+</tr>
+<tr>
+<td>Ejemplo</td>
+<td>ipchains</td>
+<td>iptables</td>
+<td>WAF</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section id="s7-3"><h3><span>7.3</span> Arquitecturas</h3>
+<ul>
+<li><strong>DMZ:</strong> los servidores públicos quedan separados. Si uno cae, el atacante llega a la DMZ, no a la red interna.</li>
+<li><strong>Doble DMZ:</strong> externa para servidores públicos e interna para los internos.</li>
+<li><strong>Clúster:</strong> dos firewalls en paralelo; si uno falla sigue el otro. VRRP permite que dos routers se vean como uno. Es el esquema del CESGA.</li>
+</ul>
+</section>
+<section id="s7-4"><h3><span>7.4</span> Herramientas en Linux</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Herramienta</th>
+<th>Filtra</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>iptables / ip6tables</td>
+<td>IPv4 / IPv6</td>
+</tr>
+<tr>
+<td>ebtables</td>
+<td>Capa 2; firewalls transparentes</td>
+</tr>
+<tr>
+<td>arptables</td>
+<td>ARP</td>
+</tr>
+<tr>
+<td>ipset</td>
+<td>Conjuntos de direcciones</td>
+</tr>
+<tr>
+<td>nftables</td>
+<td>Todo lo anterior en una sola herramienta</td>
+</tr>
+<tr>
+<td>TCP Wrappers</td>
+<td>Solo algunos servicios TCP</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Netfilter</strong> es el framework del kernel; iptables y nftables se apoyan en él. Interfaces más sencillas: <strong>ufw</strong> y <strong>Firewall Builder</strong>. <strong>fwsnort</strong> traduce reglas de Snort a iptables y <strong>psad</strong> analiza sus logs.</p>
+</section>
+<section id="s7-5"><h3><span>7.5</span> Tablas y cadenas</h3>
+<figure><svg viewBox="0 0 660 190" font-family="Inter" font-size="11.5"><defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#1d3fbb"/></marker></defs><rect x="0" y="20" width="118" height="44" rx="5" fill="#fff" stroke="#444"/><text x="59" y="47" text-anchor="middle" font-weight="700">Entra</text><rect x="150" y="20" width="118" height="44" rx="5" fill="#fff" stroke="#444"/><text x="209" y="39" text-anchor="middle" font-weight="700">PREROUTING</text><text x="209" y="55" text-anchor="middle" fill="#555">mangle, nat</text><rect x="330" y="20" width="118" height="44" rx="5" fill="#fff" stroke="#444"/><text x="389" y="39" text-anchor="middle" font-weight="700">INPUT</text><text x="389" y="55" text-anchor="middle" fill="#555">mangle, filter</text><rect x="510" y="20" width="118" height="44" rx="5" fill="#fff" stroke="#444"/><text x="569" y="47" text-anchor="middle" font-weight="700">Proceso local</text><rect x="150" y="125" width="118" height="44" rx="5" fill="#fff" stroke="#444"/><text x="209" y="144" text-anchor="middle" font-weight="700">FORWARD</text><text x="209" y="160" text-anchor="middle" fill="#555">mangle, filter</text><rect x="330" y="125" width="118" height="44" rx="5" fill="#fff" stroke="#444"/><text x="389" y="144" text-anchor="middle" font-weight="700">POSTROUTING</text><text x="389" y="160" text-anchor="middle" fill="#555">mangle, nat</text><rect x="510" y="125" width="118" height="44" rx="5" fill="#fff" stroke="#444"/><text x="569" y="144" text-anchor="middle" font-weight="700">OUTPUT</text><text x="569" y="160" text-anchor="middle" fill="#555">mangle, nat, filter</text><path d="M118 42H148" fill="none" stroke="#1d3fbb" stroke-width="1.6" marker-end="url(#a)"/><path d="M268 42H328" fill="none" stroke="#1d3fbb" stroke-width="1.6" marker-end="url(#a)"/><path d="M448 42H508" fill="none" stroke="#1d3fbb" stroke-width="1.6" marker-end="url(#a)"/><path d="M209 64V123" fill="none" stroke="#1d3fbb" stroke-width="1.6" marker-end="url(#a)"/><path d="M569 64V123" fill="none" stroke="#1d3fbb" stroke-width="1.6" marker-end="url(#a)"/><path d="M510 147H450" fill="none" stroke="#1d3fbb" stroke-width="1.6" marker-end="url(#a)"/><path d="M268 147H328" fill="none" stroke="#1d3fbb" stroke-width="1.6" marker-end="url(#a)"/><path d="M389 169V185H60V66" fill="none" stroke="#1d3fbb" stroke-width="1.6" marker-end="url(#a)"/><text x="298" y="35" text-anchor="middle" fill="#555">para mí</text><text x="216" y="98" fill="#555">es para otro</text><text x="66" y="110" fill="#555">Sale a la red</text></svg></figure>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Cadena</th>
+<th>Se aplica a</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PREROUTING</td>
+<td>Todo lo que entra, antes de decidir la ruta</td>
+</tr>
+<tr>
+<td>INPUT</td>
+<td>Lo destinado a la propia máquina</td>
+</tr>
+<tr>
+<td>FORWARD</td>
+<td>Lo que solo la atraviesa</td>
+</tr>
+<tr>
+<td>OUTPUT</td>
+<td>Lo que genera la propia máquina</td>
+</tr>
+<tr>
+<td>POSTROUTING</td>
+<td>Lo que sale, tras decidir la ruta</td>
+</tr>
+</tbody>
+</table></div>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Tabla</th>
+<th>Uso</th>
+<th>Cadenas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>filter (por defecto)</td>
+<td>Filtrar</td>
+<td>INPUT, FORWARD, OUTPUT</td>
+</tr>
+<tr>
+<td>nat</td>
+<td>Traducir direcciones</td>
+<td>PREROUTING, OUTPUT, POSTROUTING</td>
+</tr>
+<tr>
+<td>mangle</td>
+<td>Modificar paquetes</td>
+<td>Las cinco</td>
+</tr>
+<tr>
+<td>raw</td>
+<td>Excepciones al seguimiento</td>
+<td>PREROUTING, OUTPUT</td>
+</tr>
+<tr>
+<td>security</td>
+<td>Reglas de SELinux</td>
+<td>INPUT, FORWARD, OUTPUT</td>
+</tr>
+</tbody>
+</table></div>
+<p>Dentro de una cadena, mangle se ejecuta antes que nat y que filter.</p>
+<blockquote>
+<p><strong>Ojo:</strong> los apuntes dan tres cadenas a nat. Los kernels actuales añaden también INPUT.</p>
+</blockquote>
+</section>
+<section id="s7-6"><h3><span>7.6</span> Reglas</h3>
+<p>Se evalúan <strong>en orden</strong> hasta que una acepta o descarta el paquete. Si ninguna encaja, se aplica la política por defecto.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Acción</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ACCEPT</td>
+<td>Lo deja pasar</td>
+</tr>
+<tr>
+<td>DROP</td>
+<td>Lo descarta en silencio</td>
+</tr>
+<tr>
+<td>REJECT</td>
+<td>Lo descarta y avisa al origen</td>
+</tr>
+<tr>
+<td>LOG</td>
+<td>Lo registra y <strong>sigue</strong> evaluando reglas</td>
+</tr>
+</tbody>
+</table></div>
+<p>Para que no se note que hay un firewall se responde como un puerto cerrado normal: RST en TCP e ICMP <em>port unreachable</em> en UDP.</p>
+</section>
+<section id="s7-7"><h3><span>7.7</span> Control de estado</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Estado</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NEW</td>
+<td>Inicia una conexión</td>
+</tr>
+<tr>
+<td>ESTABLISHED</td>
+<td>Ya se vio tráfico en ambos sentidos</td>
+</tr>
+<tr>
+<td>RELATED</td>
+<td>Nace de otra existente (datos de FTP, errores ICMP)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Lo habitual es aceptar ESTABLISHED y RELATED en ambos sentidos y añadir solo las conexiones NEW permitidas. Así no hace falta una regla de respuesta para cada servicio. En UDP no hay handshake, pero el firewall también asocia petición y respuesta.</p>
+<pre><code>iptables -A INPUT  -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
+iptables -A OUTPUT -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
+iptables -A INPUT  -p tcp --dport 22 -s RED_VPN -m conntrack --ctstate NEW -j ACCEPT
+iptables -P INPUT DROP
+</code></pre>
+<blockquote>
+<p><strong>Ojo:</strong> unos apuntes ponen el control de FTP en el puerto 20. El control es el <strong>21</strong>; el 20 es el de datos en modo activo.</p>
+</blockquote>
+</section>
+<section id="s7-8"><h3><span>7.8</span> Extensiones y buenas prácticas</h3>
+<ul>
+<li><strong>multiport:</strong> varios puertos en una regla. <strong>hashlimit:</strong> limita la tasa por origen; útil contra DoS e intentos de contraseña. <strong>string:</strong> busca texto en el contenido.</li>
+<li>Aceptar siempre el tráfico de <code>localhost</code>.</li>
+<li>Usar la ruta completa <code>/sbin/iptables</code>, por si alguien alteró el PATH.</li>
+<li>Si configuras por SSH, deja la política DROP para el final: si va antes de la regla que te autoriza, pierdes la conexión.</li>
+<li>Programa un reinicio o una desactivación automática mientras pruebas, y no lo hagas persistente hasta comprobarlo. Las reglas <strong>no sobreviven</strong> a un reinicio por sí solas; se usa <code>iptables-persistent</code> o un servicio de systemd.</li>
+</ul>
+</section>
+<section id="s7-9"><h3><span>7.9</span> Preguntas de examen de este tema</h3>
+<ul>
+<li><strong>FORWARD</strong> es una <strong>cadena</strong>, no una tabla ni una regla.</li>
+<li>Vaciar las reglas con <code>iptables -F</code> <strong>no</strong> cambia la política: si era DROP, la máquina deja de aceptar conexiones.</li>
+<li>iptables actúa primero, en el kernel; <strong>TCP Wrappers</strong> después, en espacio de usuario.</li>
+<li>Los cambios en <code>/etc/hosts.allow</code> y <code>/etc/hosts.deny</code> surten efecto al guardar, sin reiniciar servicios.</li>
+<li>Además de NEW, ESTABLISHED y RELATED existe el estado <strong>INVALID</strong>.</li>
+</ul>
+</section>
+</div>
+<div class="blk" id="s8"><h2>Tema 8. Monitorización</h2>
+<ul class="toc"><li><a href="#s8-1" data-c="S8.1">Qué se vigila</a></li><li><a href="#s8-2" data-c="S8.2">Usuarios y accounting</a></li><li><a href="#s8-3" data-c="S8.3">Histórico</a></li><li><a href="#s8-4" data-c="S8.4">Integridad y logs</a></li><li><a href="#s8-5" data-c="S8.5">Monitorización centralizada</a></li><li><a href="#s8-6" data-c="S8.6">Administración y logs: preguntas de examen</a></li></ul>
+<section id="s8-1"><h3><span>8.1</span> Qué se vigila</h3>
+<p>Memoria, disco, CPU y red, para encontrar cuellos de botella y señales de ataque.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Área</th>
+<th>Herramientas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Procesos</td>
+<td><code>ps</code>, <code>top</code>, <code>htop</code>, <code>atop</code></td>
+</tr>
+<tr>
+<td>Disco</td>
+<td><code>df</code> (espacio libre), <code>du</code> (espacio ocupado), <code>iostat</code></td>
+</tr>
+<tr>
+<td>Memoria</td>
+<td><code>free</code>, <code>vmstat</code></td>
+</tr>
+<tr>
+<td>Red</td>
+<td><code>iftop</code>, <code>iptraf</code>, <code>vnstat</code> (guarda histórico)</td>
+</tr>
+<tr>
+<td>Hardware y kernel</td>
+<td><code>dmesg</code>, <code>lsmod</code>, <code>lspci</code>, <code>lsusb</code></td>
+</tr>
+<tr>
+<td>Librerías</td>
+<td><code>ldd</code></td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section id="s8-2"><h3><span>8.2</span> Usuarios y accounting</h3>
+<p>El paquete <strong>acct</strong> registra la actividad: <code>ac</code> (horas de conexión), <code>lastcomm</code> (comandos ejecutados) y <code>sa</code> (resumen). <code>who</code> muestra quién está conectado, <code>last</code> los accesos y <code>lastb</code> los <strong>intentos fallidos</strong>.</p>
+</section>
+<section id="s8-3"><h3><span>8.3</span> Histórico</h3>
+<p><strong>sysstat</strong> guarda el histórico de rendimiento y <code>sar</code> lo consulta. <em>Steal time</em> es el tiempo que una CPU virtual espera por la física.</p>
+</section>
+<section id="s8-4"><h3><span>8.4</span> Integridad y logs</h3>
+<ul>
+<li><strong>Tripwire:</strong> detecta cambios en archivos del sistema y protege su configuración con dos claves (<em>site</em> y <em>local</em>).</li>
+<li><strong>sXid:</strong> vigila los permisos suid y sgid.</li>
+<li><strong>Logcheck:</strong> avisa de entradas sospechosas en los logs. <strong>OSSEC:</strong> detección en el propio equipo, con respuesta. <strong>Lynis:</strong> auditoría del sistema.</li>
+<li><strong>rsyslog:</strong> envía los logs a un servidor central, para que un intruso no pueda borrarlos.</li>
+</ul>
+</section>
+<section id="s8-5"><h3><span>8.5</span> Monitorización centralizada</h3>
+<p>Nagios, Zabbix, Cacti, Munin, MRTG y ntop vigilan muchas máquinas a la vez. <strong>Hardening</strong> es reforzar un sistema quitando lo que no hace falta y ajustando su configuración.</p>
+</section>
+<section id="s8-6"><h3><span>8.6</span> Administración y logs: preguntas de examen</h3>
+<p><strong>Severidades de syslog:</strong> a menor número, más grave.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>N.º</th>
+<th>Nivel</th>
+<th>N.º</th>
+<th>Nivel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Emergency</td>
+<td>4</td>
+<td>Warning</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Alert</td>
+<td>5</td>
+<td>Notice</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Critical</td>
+<td>6</td>
+<td>Info</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Error</td>
+<td>7</td>
+<td>Debug</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Syslog</strong> usa el puerto 514; <strong>NTP</strong>, el 123.</li>
+<li><code>127.127.1.1</code> en NTP es el <strong>reloj local</strong> de la máquina.</li>
+<li><code>/etc/nsswitch.conf</code> define en qué orden se consultan las fuentes (archivos, DNS) para nombres, usuarios y grupos.</li>
+<li>Un servicio de systemd en estado <strong>masked</strong> no puede arrancar ni a mano ni por dependencias hasta quitarle esa marca (<em>unmask</em>).</li>
+</ul>
+</section>
+</div>
+<div class="blk" id="s9"><h2>Tema 9. Cifrado y protocolos seguros</h2>
+<ul class="toc"><li><a href="#s9-1" data-c="S9.1">Simétrico y asimétrico</a></li><li><a href="#s9-2" data-c="S9.2">Hash y firma digital</a></li><li><a href="#s9-3" data-c="S9.3">Certificados</a></li><li><a href="#s9-4" data-c="S9.4">SSL/TLS</a></li><li><a href="#s9-5" data-c="S9.5">SSH</a></li><li><a href="#s9-6" data-c="S9.6">Algoritmos y PKI: preguntas de examen</a></li></ul>
+<section id="s9-1"><h3><span>9.1</span> Simétrico y asimétrico</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Simétrico</th>
+<th>Asimétrico</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Claves</td>
+<td>Una compartida</td>
+<td>Pública y privada</td>
+</tr>
+<tr>
+<td>Velocidad</td>
+<td>Rápido</td>
+<td>Lento</td>
+</tr>
+<tr>
+<td>Problema</td>
+<td>Repartir la clave</td>
+<td>Confiar en la clave pública</td>
+</tr>
+<tr>
+<td>Ejemplos</td>
+<td>AES, 3DES, RC4</td>
+<td>RSA</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Para confidencialidad:</strong> se cifra con la clave <strong>pública del destinatario</strong>.</li>
+<li><strong>Para firmar:</strong> se usa la clave <strong>privada del emisor</strong>.</li>
+</ul>
+<p><strong>RSA</strong> se basa en la dificultad de factorizar números grandes. <strong>Diffie-Hellman</strong> permite acordar una clave secreta por un canal inseguro y se basa en el logaritmo discreto.</p>
+<blockquote>
+<p><strong>Ojo:</strong> los apuntes dan 1024 bits como tamaño típico de RSA. Hoy se recomienda un mínimo de <strong>2048</strong>.</p>
+</blockquote>
+</section>
+<section id="s9-2"><h3><span>9.2</span> Hash y firma digital</h3>
+<p>Un <strong>hash</strong> produce un resumen de tamaño fijo, fácil de calcular e irreversible en la práctica. Las colisiones existen, pero debe ser inviable encontrarlas.</p>
+<p>La <strong>firma digital</strong> aporta autenticación, integridad y no repudio. <strong>No aporta confidencialidad.</strong></p>
+</section>
+<section id="s9-3"><h3><span>9.3</span> Certificados</h3>
+<p>Un <strong>certificado</strong> (X.509) une una clave pública a una identidad y lo firma una <strong>autoridad de certificación</strong> (CA), como la FNMT. Se <strong>revoca</strong> antes de caducar si se sospecha que la clave privada está comprometida.</p>
+</section>
+<section id="s9-4"><h3><span>9.4</span> SSL/TLS</h3>
+<p>Da cifrado, integridad y autenticación del servidor (la del cliente es opcional). El servidor envía su certificado, el cliente lo comprueba, ambos acuerdan una clave de sesión <strong>simétrica</strong> y con ella se cifra todo. Combina así la seguridad del asimétrico con la velocidad del simétrico.</p>
+<p>Puertos: HTTPS 443, SMTPS 465, LDAPS 636, FTPS 989 y 990, IMAPS 993, POP3S 995.</p>
+<p><strong>Heartbleed</strong> fue un fallo de la librería OpenSSL que dejaba leer memoria del servidor. <strong>POODLE</strong> afectaba a SSL 3.0.</p>
+<blockquote>
+<p><strong>Ojo:</strong> unos apuntes dicen que el cliente genera una «clave asimétrica». La clave de sesión es <strong>simétrica</strong>. Además, todas las versiones de SSL están obsoletas: hoy se usa TLS 1.2 o 1.3.</p>
+</blockquote>
+</section>
+<section id="s9-5"><h3><span>9.5</span> SSH</h3>
+<p>Garantiza autenticación, confidencialidad e integridad. Tiene tres protocolos: transporte (autentica al servidor), autenticación de usuario y conexión.</p>
+<ul>
+<li><code>known_hosts</code>: claves públicas de los servidores a los que ya te conectaste. Un cambio inesperado puede indicar un MITM.</li>
+<li><code>authorized_keys</code>: en el servidor, claves públicas que pueden entrar sin contraseña.</li>
+<li><strong>Port forwarding:</strong> protege un servicio inseguro metiéndolo en un túnel SSH; puede ser local o remoto.</li>
+<li><strong>SCP</strong> y <strong>SFTP</strong> copian archivos sobre SSH.</li>
+</ul>
+</section>
+<section id="s9-6"><h3><span>9.6</span> Algoritmos y PKI: preguntas de examen</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Algoritmo</th>
+<th>Tipo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AES</td>
+<td>Simétrico de bloque</td>
+</tr>
+<tr>
+<td>RC4</td>
+<td>Simétrico de flujo</td>
+</tr>
+<tr>
+<td>RSA</td>
+<td>Asimétrico</td>
+</tr>
+<tr>
+<td>MD5</td>
+<td>Hash de 128 bits, obsoleto</td>
+</tr>
+<tr>
+<td>SHA-2</td>
+<td>Hash de 224 a 512 bits</td>
+</tr>
+<tr>
+<td>SHA-3</td>
+<td>Hash basado en Keccak</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>«Keccak implementa SHA-2» es <strong>falso</strong>: es la base de SHA-3.</li>
+<li><strong>TKIP</strong> no es un cifrador: gestiona las claves de RC4.</li>
+<li><strong>PKI:</strong> conjunto de autoridades, certificados y políticas de clave pública.</li>
+<li>Un certificado lo firma la CA con su clave <strong>privada</strong> y se comprueba con la <strong>pública</strong> de la CA.</li>
+<li><strong>Common Name (CN):</strong> nombre de dominio del certificado, no el nombre de una persona.</li>
+<li><strong>PKCS:</strong> familia de estándares de clave pública; no es lo mismo que X.509.</li>
+<li><strong>Fichero .pem:</strong> contenedor de texto en Base64 que puede llevar claves públicas, privadas o certificados.</li>
+<li><strong>Diffie-Hellman en SSH</strong> acuerda la clave de sesión; el tráfico lo cifra después un algoritmo simétrico.</li>
+<li>La autenticación por contraseña en SSH <strong>no exige</strong> MD5, SHA-2 ni Kerberos: la contraseña viaja por el túnel cifrado y la valida el servidor.</li>
+</ul>
+</section>
+</div>
+<div class="blk" id="s10"><h2>Anexo. Exámenes antiguos</h2>
+<ul class="toc"><li><a href="#s10-1" data-c="S10.1">Copias de seguridad</a></li><li><a href="#s10-2" data-c="S10.2">Otros conceptos sueltos</a></li></ul>
+<section id="s10-1"><h3><span>10.1</span> Copias de seguridad</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Diferencial</th>
+<th>Incremental</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Copia</td>
+<td>Lo cambiado desde la última <strong>completa</strong></td>
+<td>Lo cambiado desde la última copia, <strong>sea cual sea</strong></td>
+</tr>
+<tr>
+<td>Al copiar</td>
+<td>Más lenta</td>
+<td>Más rápida</td>
+</tr>
+<tr>
+<td>Al restaurar</td>
+<td>Completa y última diferencial</td>
+<td>Completa y <strong>todas</strong> las incrementales</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section id="s10-2"><h3><span>10.2</span> Otros conceptos sueltos</h3>
+<ul>
+<li><strong>ISO/IEC 27001:</strong> norma certificable del sistema de gestión de seguridad. <strong>ISO/IEC 27002:</strong> guía de buenas prácticas, no certificable.</li>
+<li><strong>LTO-4:</strong> cinta magnética de 800 GB sin comprimir.</li>
+<li><strong>Damn Vulnerable Linux:</strong> distribución insegura a propósito, para aprender.</li>
+<li><strong>IBM Tivoli:</strong> en examen, gestión de almacenamiento y copias.</li>
+<li><strong>TGB:</strong> barra secundaria de puesta a tierra del cableado estructurado.</li>
+</ul>
+</section>
+</div>
+</div></div></div>
+<div id="tst" class="w" hidden>
+<div id="cfg"><h2>¿De qué quieres evaluarte?</h2>
+<div class="row" id="resume" hidden style="margin-top:14px"><button class="b" id="cont"></button></div>
+<div class="g"><h3>Selección rápida</h3><div class="row"><button class="b" id="sEst">Lo que he estudiado</button><button class="b" id="sLeg">Legislación</button><button class="b" id="sSeg">Seguridad</button><button class="b" id="sAll">Todo</button><button class="b" id="sNone">Nada</button></div></div>
+<div class="g"><h3>O un tramo, hasta el concepto que quieras</h3><div class="f"><label>Desde<select id="from"></select></label><label>Hasta<select id="to"></select></label><button class="b" id="range">Elegir tramo</button></div></div>
+<div class="g"><h3>O marca temas y apartados sueltos</h3><div id="tree"></div></div>
+<div class="g"><h3>Número de preguntas</h3><div class="row" id="gN"></div></div>
+<div class="g"><h3>Corrección</h3><div class="row" id="gM"></div></div>
+<div class="go"><p id="sum" aria-live="polite"></p><div class="row" style="margin-top:12px"><button class="b pri" id="go">Empezar test</button><button class="b" id="rep"></button></div><p class="m" style="margin-top:8px">Las falladas se acumulan entre tests. Cuando aciertas una, sale de la lista.</p></div></div>
+<div id="run" hidden></div></div>
+</main>
+<footer class="w">Material de estudio no oficial. Ante la duda, manda lo que haya dicho el profesorado.</footer>
+<script src="preguntas.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
